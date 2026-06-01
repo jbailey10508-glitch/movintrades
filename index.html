@@ -1,0 +1,1068 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Movin Trades — Zero to Funded</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#050807;--s1:#080d0a;--s2:#0c1410;--s3:#101a13;
+  --b1:#162016;--b2:#1e2e1e;--b3:#283828;
+  --acc:#7dff00;--grn:#00df6e;--red:#ff3e3e;--gold:#f0c040;--pur:#a0ff40;
+  --txt:#ddeedd;--muted:#5a7a5a;--dim:#283828;
+  --r-sm:8px;--r-md:14px;--r-lg:20px;
+}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--txt);font-family:'Inter',sans-serif;font-size:15px;line-height:1.65;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+.bg-grid{position:fixed;inset:0;pointer-events:none;z-index:0;background-image:linear-gradient(rgba(125,255,0,0.018) 1px,transparent 1px),linear-gradient(90deg,rgba(125,255,0,0.018) 1px,transparent 1px);background-size:40px 40px}
+.bg-radial{position:fixed;top:0;left:50%;transform:translateX(-50%);width:900px;height:500px;pointer-events:none;z-index:0;background:radial-gradient(ellipse at 50% 0%,rgba(125,255,0,0.045) 0%,transparent 65%)}
+
+/* ── HERO ── */
+.hero{position:relative;z-index:1;padding:80px 64px 68px;border-bottom:1px solid var(--b1);overflow:hidden;display:flex;align-items:center;gap:52px}
+.hero-left{flex:1}
+.hero-logo{flex-shrink:0}
+.hero-wm{position:absolute;right:-20px;bottom:-80px;font-family:'Bebas Neue',sans-serif;font-size:280px;color:rgba(125,255,0,0.018);line-height:1;user-select:none;pointer-events:none;letter-spacing:-10px}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;background:rgba(125,255,0,0.06);border:1px solid rgba(125,255,0,0.2);border-radius:100px;padding:5px 14px;margin-bottom:20px;font-family:'JetBrains Mono',monospace;font-size:10px;color:var(--acc);letter-spacing:.14em;text-transform:uppercase}
+.eyebrow::before{content:'';width:6px;height:6px;border-radius:50%;background:var(--acc);animation:pulse 2s infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.25}}
+.hero h1{font-family:'Bebas Neue',sans-serif;font-size:90px;line-height:.9;letter-spacing:.02em;margin-bottom:14px}
+.hero h1 .hi{color:var(--acc)}
+.hero h1 .lo{color:var(--dim)}
+.hero-desc{font-size:14.5px;color:var(--muted);max-width:520px;line-height:1.75;margin-bottom:28px}
+.hero-mods{display:flex;gap:8px;flex-wrap:wrap}
+.hmod{padding:7px 18px;border:1px solid var(--b2);border-radius:6px;font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--muted);letter-spacing:.07em;cursor:pointer;transition:all .2s;background:transparent}
+.hmod:hover{border-color:var(--b3);color:var(--txt)}
+.hmod.on{border-color:var(--acc);color:var(--acc);background:rgba(125,255,0,0.06)}
+
+/* ── NAV ── */
+.nav{position:sticky;top:0;z-index:100;background:rgba(5,8,7,0.94);backdrop-filter:blur(20px) saturate(1.4);border-bottom:1px solid var(--b1);display:flex;overflow-x:auto;scrollbar-width:none}
+.nav::-webkit-scrollbar{display:none}
+.nb{padding:15px 24px;border:none;background:transparent;color:var(--muted);font-family:'Inter',sans-serif;font-size:12.5px;font-weight:600;cursor:pointer;white-space:nowrap;letter-spacing:.02em;border-bottom:2px solid transparent;position:relative;top:1px;transition:all .18s}
+.nb:hover{color:var(--txt)}
+.nb.on{color:var(--acc);border-bottom-color:var(--acc)}
+.nb .dot{display:inline-block;width:5px;height:5px;border-radius:50%;background:currentColor;opacity:.5;margin-right:7px;vertical-align:middle}
+
+/* ── SECTIONS ── */
+.sec{display:none;padding:60px 64px 110px;position:relative;z-index:1;max-width:1100px;margin:0 auto}
+.sec.on{display:block}
+@keyframes fadeUp{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
+.sec.on>*{animation:fadeUp .32s ease both}
+.sec.on>*:nth-child(2){animation-delay:.06s}
+.sec.on>*:nth-child(3){animation-delay:.11s}
+.sec.on>*:nth-child(4){animation-delay:.16s}
+.sec.on>*:nth-child(5){animation-delay:.21s}
+.sec.on>*:nth-child(6){animation-delay:.26s}
+
+/* ── SECTION HEADER ── */
+.sh{margin-bottom:48px}
+.sh-crumb{font-family:'JetBrains Mono',monospace;font-size:10px;color:var(--muted);letter-spacing:.18em;text-transform:uppercase;margin-bottom:10px}
+.sh-title{font-family:'Bebas Neue',sans-serif;font-size:58px;letter-spacing:.03em;line-height:1}
+.sh-title .g{color:var(--acc)}
+.sh-title .gold{color:var(--gold)}
+.sh-title .r{color:var(--red)}
+.sh-title .dim{color:var(--dim)}
+.sh-desc{font-size:14.5px;color:var(--muted);margin-top:12px;max-width:640px;line-height:1.75}
+
+/* ── CONCEPT WRAPPER ── */
+.concept{margin-bottom:48px}
+.concept-h{display:flex;align-items:center;gap:12px;margin-bottom:20px}
+.concept-icon{width:38px;height:38px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:17px;flex-shrink:0}
+.ci-g{background:rgba(125,255,0,0.08);color:var(--acc)}
+.ci-gold{background:rgba(240,192,64,0.08);color:var(--gold)}
+.ci-r{background:rgba(255,62,62,0.08);color:var(--red)}
+.ci-acc{background:rgba(0,223,110,0.08);color:var(--grn)}
+.concept-title{font-family:'Bebas Neue',sans-serif;font-size:24px;letter-spacing:.04em;color:var(--txt)}
+.concept-tag{margin-left:auto;font-family:'JetBrains Mono',monospace;font-size:9px;padding:3px 10px;border-radius:4px;border:1px solid var(--b2);color:var(--muted);letter-spacing:.1em;text-transform:uppercase}
+
+/* ── DEF BOX ── */
+.def-box{border-left:2.5px solid var(--acc);background:var(--s2);border-radius:0 var(--r-sm) var(--r-sm) 0;padding:16px 20px;margin-bottom:16px}
+.def-box.gold{border-left-color:var(--gold)}
+.def-box.red{border-left-color:var(--red)}
+.def-box.grn{border-left-color:var(--grn)}
+.def-label{font-family:'JetBrains Mono',monospace;font-size:9.5px;color:var(--acc);text-transform:uppercase;letter-spacing:.15em;margin-bottom:6px}
+.def-box.gold .def-label{color:var(--gold)}
+.def-box.red .def-label{color:var(--red)}
+.def-box.grn .def-label{color:var(--grn)}
+.def-text{font-size:14.5px;color:var(--txt);line-height:1.7;font-weight:500}
+
+/* ── MINDSET GRID ── */
+.mindset-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:18px}
+.mc{background:var(--s2);border:1px solid var(--b1);border-radius:var(--r-md);padding:20px 22px;transition:border-color .2s,transform .18s}
+.mc:hover{transform:translateY(-2px)}
+.mc.fear:hover{border-color:rgba(255,62,62,0.35)}
+.mc.greed:hover{border-color:rgba(125,255,0,0.35)}
+.mc.disc:hover{border-color:rgba(240,192,64,0.35)}
+.mc.win:hover{border-color:rgba(0,223,110,0.35)}
+.mc-icon{font-size:26px;margin-bottom:12px;display:block}
+.mc-title{font-size:14px;font-weight:700;color:var(--txt);margin-bottom:6px}
+.mc-text{font-size:13px;color:var(--muted);line-height:1.6}
+
+/* ── POINTS ── */
+.pts{display:flex;flex-direction:column;gap:8px}
+.pt{display:flex;gap:12px;align-items:flex-start;padding:11px 16px;background:var(--s2);border-radius:var(--r-sm);font-size:13.5px;color:#9ab8a0;line-height:1.6;border-left:2px solid var(--b2);transition:border-color .2s}
+.pt:hover{border-left-color:var(--acc)}
+.pt.g{border-left-color:var(--acc)}.pt.r{border-left-color:var(--red)}.pt.y{border-left-color:var(--gold)}.pt.d{border-left-color:var(--grn)}
+.pt strong{color:var(--txt);font-weight:600}
+.pt-ic{color:var(--dim);font-size:11px;margin-top:2px;flex-shrink:0}
+
+/* ── CARDS ── */
+.card{background:var(--s1);border:1px solid var(--b1);border-radius:var(--r-lg);padding:28px 32px;margin-bottom:16px;transition:border-color .2s,box-shadow .2s}
+.card:hover{border-color:var(--b2);box-shadow:0 0 0 1px var(--b2),0 8px 32px rgba(0,0,0,.3)}
+.card-header{display:flex;align-items:center;gap:12px;margin-bottom:20px}
+.card-title{font-family:'Bebas Neue',sans-serif;font-size:22px;letter-spacing:.04em;color:var(--txt)}
+.card-tag{margin-left:auto;font-family:'JetBrains Mono',monospace;font-size:9px;padding:3px 10px;border-radius:4px;border:1px solid var(--b2);color:var(--muted);letter-spacing:.1em;text-transform:uppercase}
+
+/* ── CALLOUT ── */
+.callout{border-left:3px solid var(--acc);background:rgba(125,255,0,0.04);border-radius:0 var(--r-sm) var(--r-sm) 0;padding:14px 20px;font-size:13.5px;color:#9ab8a0;margin:18px 0;line-height:1.7}
+.callout strong{color:var(--acc)}
+.callout.gold{border-left-color:var(--gold);background:rgba(240,192,64,0.04)}.callout.gold strong{color:var(--gold)}
+.callout.red{border-left-color:var(--red);background:rgba(255,62,62,0.04)}.callout.red strong{color:var(--red)}
+.callout.grn{border-left-color:var(--grn);background:rgba(0,223,110,0.04)}.callout.grn strong{color:var(--grn)}
+
+/* ── QUOTE CARD ── */
+.quote-card{text-align:center;padding:40px 40px 32px;background:var(--s1);border:1px solid var(--b1);border-radius:var(--r-lg);margin:28px 0;position:relative}
+.quote-card::before{content:'"';position:absolute;top:-24px;left:32px;font-family:'Bebas Neue',sans-serif;font-size:110px;color:var(--b1);line-height:1;pointer-events:none}
+.quote-text{font-size:18px;color:var(--txt);line-height:1.75;font-style:italic;font-weight:400;margin-bottom:16px}
+.quote-attr{font-family:'JetBrains Mono',monospace;font-size:10px;color:var(--acc);letter-spacing:.14em}
+
+/* ── STEPPER ── */
+.stepper{display:flex;flex-direction:column;gap:0}
+.step-item{display:flex;gap:16px;cursor:pointer;padding:6px 0}
+.step-left{display:flex;flex-direction:column;align-items:center;flex-shrink:0}
+.step-circle{width:36px;height:36px;border-radius:50%;background:var(--s2);border:1.5px solid var(--b2);display:flex;align-items:center;justify-content:center;font-family:'Bebas Neue',sans-serif;font-size:14px;color:var(--muted);transition:all .2s;flex-shrink:0}
+.step-item.open .step-circle{background:var(--acc);border-color:var(--acc);color:#000}
+.step-line{width:1.5px;flex:1;background:var(--b1);min-height:16px;margin:4px 0}
+.step-right{padding-bottom:24px;flex:1}
+.step-head{font-size:14px;font-weight:600;color:var(--txt);padding:8px 0 0;transition:color .2s;line-height:1.4}
+.step-item.open .step-head{color:var(--acc)}
+.step-body{display:none;margin-top:12px;font-size:13.5px;color:#8ea8a0;line-height:1.7;padding-right:16px}
+.step-body p{margin-bottom:10px}
+.step-item.open .step-body{display:block}
+
+/* ── HIGHLIGHT ── */
+.hl{padding:14px 18px;border-radius:var(--r-sm);font-size:13px;line-height:1.65;margin-top:12px}
+.hl.g{background:rgba(125,255,0,0.06);border:1px solid rgba(125,255,0,0.15);color:#aee870}
+.hl.y{background:rgba(240,192,64,0.06);border:1px solid rgba(240,192,64,0.15);color:#c8a840}
+.hl.r{background:rgba(255,62,62,0.06);border:1px solid rgba(255,62,62,0.15);color:#d46060}
+.hl{background:rgba(255,255,255,0.03);border:1px solid var(--b2);color:#8ea8a0}
+
+/* ── GRIDS ── */
+.grid-2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.grid-3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px}
+
+/* ── MINI CARD ── */
+.mini-card{background:var(--s2);border:1px solid var(--b1);border-radius:var(--r-md);padding:18px}
+.mini-label{font-family:'JetBrains Mono',monospace;font-size:9.5px;text-transform:uppercase;letter-spacing:.12em;margin-bottom:8px}
+.mini-label.g{color:var(--acc)}.mini-label.gold{color:var(--gold)}.mini-label.r{color:var(--red)}.mini-label.grn{color:var(--grn)}
+.mini-text{font-size:12.5px;color:#8ea8a0;line-height:1.65}
+
+/* ── CHECKLIST ── */
+.cklist{display:flex;flex-direction:column;gap:7px}
+.ck-item{display:flex;gap:12px;align-items:flex-start;padding:12px 16px;background:var(--s2);border-radius:var(--r-sm);cursor:pointer;transition:background .15s;user-select:none;border:1px solid transparent}
+.ck-item:hover{background:var(--s3);border-color:var(--b2)}
+.ck-box{width:18px;height:18px;border-radius:4px;border:1.5px solid var(--b3);flex-shrink:0;margin-top:1px;display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:700;color:transparent;transition:all .15s}
+.ck-item.done .ck-box{background:var(--acc);border-color:var(--acc);color:#000}
+.ck-item.done .ck-text{text-decoration:line-through;color:var(--muted)}
+.ck-text{font-size:13.5px;color:#a8c8b0;line-height:1.5}
+.ck-text strong{color:var(--txt);font-weight:600}
+
+/* ── STAT ROW ── */
+.stat-row{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:18px}
+.stat-card{background:var(--s2);border:1px solid var(--b1);border-radius:var(--r-md);padding:18px 16px;text-align:center}
+.stat-label{font-family:'JetBrains Mono',monospace;font-size:9.5px;color:var(--muted);text-transform:uppercase;letter-spacing:.12em;margin-bottom:6px}
+.stat-val{font-family:'Bebas Neue',sans-serif;font-size:38px;line-height:1;margin-bottom:4px}
+.stat-desc{font-size:11px;color:var(--muted);line-height:1.4}
+
+/* ── VIDEO ── */
+.vid-card{margin:28px 0}
+.vid-lbl{font-family:'JetBrains Mono',monospace;font-size:10px;color:var(--muted);text-transform:uppercase;letter-spacing:.12em;margin-bottom:10px;display:flex;align-items:center;gap:10px}
+.vid-lbl::after{content:'';flex:1;height:1px;background:var(--b1)}
+.vid-a{position:relative;border-radius:var(--r-md);overflow:hidden;border:1px solid var(--b2);cursor:pointer;display:block;text-decoration:none;background:#000;transition:border-color .2s,transform .15s}
+.vid-a:hover{border-color:var(--acc);transform:scale(1.005)}
+.vid-a img{width:100%;display:block;aspect-ratio:16/9;object-fit:cover}
+.vid-overlay{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;background:rgba(0,0,0,.45);transition:background .2s}
+.vid-a:hover .vid-overlay{background:rgba(0,0,0,.3)}
+.vid-play{width:68px;height:68px;border-radius:50%;background:rgba(255,0,0,.9);display:flex;align-items:center;justify-content:center;box-shadow:0 4px 24px rgba(255,0,0,.45);transition:transform .2s}
+.vid-a:hover .vid-play{transform:scale(1.1)}
+.vid-play svg{width:26px;height:26px;fill:#fff;margin-left:4px}
+.vid-pill{margin-top:14px;background:rgba(0,0,0,.7);border-radius:6px;padding:6px 16px;color:#fff;font-size:.82rem;font-weight:600;max-width:75%;text-align:center}
+.vid-cta{margin-top:6px;font-size:.72rem;color:rgba(255,255,255,.55)}
+.vid-foot{margin-top:7px;font-family:'JetBrains Mono',monospace;font-size:.7rem;color:var(--muted);text-align:right}
+.vid-foot a{color:var(--acc);text-decoration:none}
+
+/* ── CALC ── */
+.calc-wrap{background:var(--s2);border:1px solid var(--b1);border-radius:var(--r-lg);padding:24px 28px;margin:20px 0}
+.calc-row{display:flex;flex-wrap:wrap;gap:14px;margin-bottom:18px}
+.cf{display:flex;flex-direction:column;gap:5px;min-width:130px}
+.cf label{font-family:'JetBrains Mono',monospace;font-size:9.5px;color:var(--muted);text-transform:uppercase;letter-spacing:.1em}
+.cf input,.cf select{background:var(--s3);border:1px solid var(--b2);border-radius:var(--r-sm);padding:9px 13px;color:var(--txt);font-size:.9rem;font-family:'Inter',sans-serif;outline:none;transition:border .2s}
+.cf input:focus,.cf select:focus{border-color:var(--acc)}
+.calc-out{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:12px;background:rgba(125,255,0,0.05);border:1px solid rgba(125,255,0,0.15);border-radius:var(--r-md);padding:18px}
+.co-item .co-val{font-family:'Bebas Neue',sans-serif;font-size:32px;color:var(--acc);line-height:1}
+.co-item .co-lbl{font-family:'JetBrains Mono',monospace;font-size:9px;color:var(--muted);text-transform:uppercase;letter-spacing:.1em;margin-top:3px}
+
+/* ── TABLE ── */
+.tbl{width:100%;border-collapse:collapse;font-size:13.5px;margin:16px 0;border-radius:var(--r-md);overflow:hidden}
+.tbl th{background:var(--s2);color:var(--acc);text-align:left;padding:11px 14px;font-family:'JetBrains Mono',monospace;font-size:9.5px;text-transform:uppercase;letter-spacing:.08em}
+.tbl td{padding:11px 14px;border-bottom:1px solid var(--b1);color:#8ea8a0}
+.tbl tr:last-child td{border-bottom:none}
+.tbl td:first-child{color:var(--txt);font-weight:600}
+.tbl tr:nth-child(even) td{background:rgba(255,255,255,.01)}
+.tbl .hr td{color:var(--acc);font-weight:600}
+
+/* ── DIV ── */
+.div{height:1px;background:var(--b1);margin:36px 0}
+
+/* ── FOOTER ── */
+.footer{text-align:center;padding:40px 64px;border-top:1px solid var(--b1);font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--muted);position:relative;z-index:1;letter-spacing:.07em}
+.footer span{color:var(--acc)}
+
+@media(max-width:720px){
+  .hero{padding:48px 24px 40px;flex-direction:column;gap:24px}
+  .hero h1{font-size:62px}
+  .hero-wm{display:none}
+  .sec{padding:40px 20px 80px}
+  .grid-2,.grid-3,.mindset-grid,.stat-row{grid-template-columns:1fr}
+  .sh-title{font-size:44px}
+  .footer{padding:32px 20px}
+}
+
+</style>
+</head>
+<body>
+
+<div class="bg-grid"></div>
+<div class="bg-radial"></div>
+
+<!-- ══ HERO ══ -->
+<div class="hero">
+  <div class="hero-logo">
+    <svg width="110" height="110" viewBox="0 0 110 110" xmlns="http://www.w3.org/2000/svg">
+      <circle cx="55" cy="55" r="53" fill="none" stroke="rgba(125,255,0,0.2)" stroke-width="1.5"/>
+      <circle cx="55" cy="55" r="53" fill="rgba(125,255,0,0.03)"/>
+      <polygon points="12,88 12,22 32,22 55,58 78,22 98,22 98,88 82,88 82,48 59,80 51,80 28,48 28,88" fill="#ffffff"/>
+      <polygon points="48,88 48,52 24,52 55,14 86,52 62,52 62,88" fill="#7dff00"/>
+    </svg>
+  </div>
+  <div class="hero-left">
+    <div class="eyebrow">Movin Trades · Zero to Funded</div>
+    <h1>MOVIN<br><span class="hi">TRADES</span><br><span class="lo">UNIVERSITY</span></h1>
+    <p class="hero-desc">The complete curriculum. From zero market knowledge to a funded prop firm account. One strategy, one process, mastered completely. Work through every module in order.</p>
+    <div class="hero-mods">
+      <div class="hmod on" onclick="jumpTo(0,this)">01 · Mental</div>
+      <div class="hmod" onclick="jumpTo(1,this)">02 · Markets</div>
+      <div class="hmod" onclick="jumpTo(2,this)">03 · Liquidity</div>
+      <div class="hmod" onclick="jumpTo(3,this)">04 · FVG &amp; iFVG</div>
+      <div class="hmod" onclick="jumpTo(4,this)">05 · Order Flow</div>
+      <div class="hmod" onclick="jumpTo(5,this)">06 · The Strategy</div>
+      <div class="hmod" onclick="jumpTo(6,this)">07 · Risk</div>
+      <div class="hmod" onclick="jumpTo(7,this)">08 · Prop Firms</div>
+      <div class="hmod" onclick="jumpTo(8,this)">09 · Playbook</div>
+    </div>
+  </div>
+  <div class="hero-wm">MT</div>
+</div>
+
+<!-- ══ NAV ══ -->
+<nav class="nav">
+  <button class="nb on" onclick="show(0)"><span class="dot"></span>01 · Mental</button>
+  <button class="nb" onclick="show(1)"><span class="dot"></span>02 · Markets</button>
+  <button class="nb" onclick="show(2)"><span class="dot"></span>03 · Liquidity</button>
+  <button class="nb" onclick="show(3)"><span class="dot"></span>04 · FVG &amp; iFVG</button>
+  <button class="nb" onclick="show(4)"><span class="dot"></span>05 · Order Flow</button>
+  <button class="nb" onclick="show(5)"><span class="dot"></span>06 · The Strategy</button>
+  <button class="nb" onclick="show(6)"><span class="dot"></span>07 · Risk</button>
+  <button class="nb" onclick="show(7)"><span class="dot"></span>08 · Prop Firms</button>
+  <button class="nb" onclick="show(8)"><span class="dot"></span>09 · Playbook</button>
+</nav>
+
+<!-- ══════════════════════════════════════════════════
+  01 · MENTAL GAME
+══════════════════════════════════════════════════ -->
+<section class="sec on" id="s0">
+  <div class="sh">
+    <div class="sh-crumb">Module 01 · Movin Trades</div>
+    <div class="sh-title">THE <span class="g">MENTAL</span> GAME</div>
+    <p class="sh-desc">Before a single chart. Before a single setup. This is where trading is won or lost. The mental module is the foundation everything else is built on.</p>
+  </div>
+
+  <div class="vid-card">
+    <div class="vid-lbl">Watch This First — Why Traders Keep Losing</div>
+    <a class="vid-a" href="https://www.youtube.com/watch?v=g0PGK_br08o" target="_blank" rel="noopener">
+      <img src="https://img.youtube.com/vi/g0PGK_br08o/maxresdefault.jpg" onerror="this.src='https://img.youtube.com/vi/g0PGK_br08o/hqdefault.jpg'" alt="Why Traders Lose" loading="lazy">
+      <div class="vid-overlay"><div class="vid-play"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></div><div class="vid-pill">The Honest Truth About Why You Keep Losing</div><div class="vid-cta">Click to watch on YouTube ↗</div></div>
+    </a>
+    <div class="vid-foot"><a href="https://www.youtube.com/watch?v=g0PGK_br08o" target="_blank">Open directly →</a></div>
+  </div>
+
+  <!-- Psychology -->
+  <div class="concept">
+    <div class="concept-h">
+      <div class="concept-icon ci-r">🧠</div>
+      <div class="concept-title">Psychology — Your Human Wiring Works Against You</div>
+      <div class="concept-tag">Mental</div>
+    </div>
+    <div class="def-box red">
+      <div class="def-label">Core Truth</div>
+      <div class="def-text">Your mind is not designed for trading. It is designed to avoid pain. In the market, that instinct will cost you money — every single time you let it take over. Knowing this is the first step to overriding it.</div>
+    </div>
+    <div class="mindset-grid">
+      <div class="mc fear">
+        <span class="mc-icon">🔴</span>
+        <div class="mc-title">RED = FEAR</div>
+        <div class="mc-text">When a candle goes red, your brain screams danger. It wants to exit, move the stop, do anything to avoid more pain. This is the exact moment most traders make their worst decisions.</div>
+      </div>
+      <div class="mc greed">
+        <span class="mc-icon">🟢</span>
+        <div class="mc-title">GREEN = GREED</div>
+        <div class="mc-text">When a candle goes green, your brain wants more. It wants to add size, ignore the plan, stay in too long. Greed is just as dangerous as fear — it just feels better while it's happening.</div>
+      </div>
+      <div class="mc disc">
+        <span class="mc-icon">🛑</span>
+        <div class="mc-title">Moving a Stop Loss</div>
+        <div class="mc-text">It is incredibly easy to move a stop loss. One click. No friction. But that one click is your brain avoiding short-term pain — and creating catastrophic long-term damage to your account.</div>
+      </div>
+      <div class="mc win">
+        <span class="mc-icon">🏆</span>
+        <div class="mc-title">The Best Loser Wins</div>
+        <div class="mc-text">90% of traders lose. Most of them are trying to avoid losses. The traders who win are the ones who have made peace with losing. They take the small loss and move on. That IS the edge.</div>
+      </div>
+    </div>
+    <div class="pts">
+      <div class="pt r"><span class="pt-ic">→</span><div>You are <strong>wired to avoid pain</strong> — your brain will always look for the exit before the trade has had time to work</div></div>
+      <div class="pt r"><span class="pt-ic">→</span><div><strong>Your mind is designed to lose in the market.</strong> This isn't an insult — it's biology. Knowing this gives you the power to override it.</div></div>
+      <div class="pt y"><span class="pt-ic">→</span><div><strong>Take trades for what they are — not what you are.</strong> A losing trade doesn't make you a loser. A bad entry is data, not identity.</div></div>
+      <div class="pt g"><span class="pt-ic">→</span><div><strong>Be friends with uncertainty.</strong> The next trade could be your best trade ever or a small loss. Both outcomes are acceptable. Both are part of the game.</div></div>
+    </div>
+    <div class="callout red" style="margin-top:18px"><strong>Pain and fear are why traders fail.</strong> Not lack of knowledge. Not lack of strategy. The trader who masters their psychology will always outperform the trader who masters their charts but ignores their mind.</div>
+  </div>
+
+  <div class="div"></div>
+
+  <!-- Discipline -->
+  <div class="concept">
+    <div class="concept-h">
+      <div class="concept-icon ci-gold">⚡</div>
+      <div class="concept-title">Discipline — The Bridge Between Poor and Rich Traders</div>
+      <div class="concept-tag">Mental</div>
+    </div>
+    <div class="def-box gold">
+      <div class="def-label">The Hard Truth</div>
+      <div class="def-text">Technical analysis will not get you rich. Wall Street could post their exact rules to the public — and the public would still lose. Why? Because discipline is the real edge. Not the setup. The discipline to follow the setup.</div>
+    </div>
+    <div class="stepper" id="disc-steps">
+      <div class="step-item open" onclick="ts(this)">
+        <div class="step-left"><div class="step-circle">1</div><div class="step-line"></div></div>
+        <div class="step-right">
+          <div class="step-head">When We Lose, We Think We Need a New Strategy</div>
+          <div class="step-body"><p>This is the single most common trap in trading. A losing week triggers a search for a new indicator, a new system, a new method. The problem is almost never the strategy. The strategy is working. <strong style="color:var(--txt)">The trader is not following it.</strong></p><div class="hl r"><strong>The real question after a loss:</strong> Did I follow my rules exactly? If yes — the loss is valid and expected. If no — fix the behavior, not the strategy.</div></div>
+        </div>
+      </div>
+      <div class="step-item" onclick="ts(this)">
+        <div class="step-left"><div class="step-circle">2</div><div class="step-line"></div></div>
+        <div class="step-right">
+          <div class="step-head">Strategy Is the Easy Part of Trading</div>
+          <div class="step-body"><p>Anyone can learn a strategy. You can learn FVGs, liquidity, and order flow in an afternoon. The knowledge is accessible. What separates profitable traders is not knowledge — it's <strong style="color:var(--txt)">consistent execution of that knowledge under pressure.</strong></p><div class="hl"><strong>The real work:</strong> Executing correctly at 9:47am when you're down 2 trades and see what looks like a perfect setup that doesn't quite meet all your criteria. That's the test. That's where most traders fail.</div></div>
+        </div>
+      </div>
+      <div class="step-item" onclick="ts(this)">
+        <div class="step-left"><div class="step-circle">3</div><div class="step-line"></div></div>
+        <div class="step-right">
+          <div class="step-head">Trade Well, Not Often</div>
+          <div class="step-body"><p>More trades does not mean more money. Most of the time it means more losses. The best traders take fewer trades, but execute each one with precision and patience.</p><div class="hl g"><strong>Base hits win games.</strong> You don't need a home run every session. Consistent 1:1 trades taken only when the setup is perfect compound into real results over time. One clean trade a day beats five forced ones every single week.</div></div>
+        </div>
+      </div>
+      <div class="step-item" onclick="ts(this)">
+        <div class="step-left"><div class="step-circle">4</div><div class="step-line"></div></div>
+        <div class="step-right">
+          <div class="step-head">Discipline Is the Bridge Between Poor and Rich Traders</div>
+          <div class="step-body"><p>Two traders. Same strategy. One profitable. One not. The difference — every single time — is discipline. The profitable trader follows the plan when it's uncomfortable. The losing trader makes exceptions.</p><div class="hl y"><strong>Wall Street could post their rules to the public</strong> and the public would still lose. Because having the rules and following the rules are two completely different things. You now have the rules. Follow them.</div></div>
+        </div>
+      </div>
+    </div>
+    <div class="quote-card">
+      <div class="quote-text">Trade with discipline, not emotion. Base hits win championships — not home runs.</div>
+      <div class="quote-attr">— Movin Trades · Learn. Trade. Elevate.</div>
+    </div>
+  </div>
+
+  <div class="div"></div>
+
+  <!-- Process mindset -->
+  <div class="concept">
+    <div class="concept-h">
+      <div class="concept-icon ci-g">🎯</div>
+      <div class="concept-title">Process Over Results — The Mindset Shift That Changes Everything</div>
+      <div class="concept-tag">Mental</div>
+    </div>
+    <div class="def-box">
+      <div class="def-label">The Reframe</div>
+      <div class="def-text">Stop asking "Did I make money today?" Start asking "Did I follow my rules today?" A rule-following losing trade IS a success. A rule-breaking winning trade IS a failure — because it reinforces the wrong behavior.</div>
+    </div>
+    <div class="grid-2">
+      <div class="mini-card"><div class="mini-label r">❌ Wrong Scorecard</div><div class="mini-text">"Did I make money today?" — This makes a rule-following losing trade feel like failure. It causes desperate, compensating behavior on the next trade. This is how one loss becomes five.</div></div>
+      <div class="mini-card"><div class="mini-label g">✅ Right Scorecard</div><div class="mini-text">"Did I follow my rules today?" — A loss that followed all rules is a success. The edge pays out over 100+ trades, not each individual one. This reframe changes everything.</div></div>
+    </div>
+
+    <div class="vid-card">
+      <div class="vid-lbl">Discipline Like a Pro Trader</div>
+      <a class="vid-a" href="https://www.youtube.com/watch?v=MsyvJwwDKUU" target="_blank" rel="noopener">
+        <img src="https://img.youtube.com/vi/MsyvJwwDKUU/maxresdefault.jpg" onerror="this.src='https://img.youtube.com/vi/MsyvJwwDKUU/hqdefault.jpg'" alt="Discipline" loading="lazy">
+        <div class="vid-overlay"><div class="vid-play"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></div><div class="vid-pill">Trading Psychology: Discipline Like a Pro Trader</div><div class="vid-cta">Click to watch on YouTube ↗</div></div>
+      </a>
+      <div class="vid-foot"><a href="https://www.youtube.com/watch?v=MsyvJwwDKUU" target="_blank">Open directly →</a></div>
+    </div>
+
+    <div class="callout"><strong>Required reading:</strong> "Trading in the Zone" by Mark Douglas. Read it before you go live on a prop firm account. Then read it again after your first month funded. This book does more for your trading than any strategy ever will.</div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════════════
+  02 · MARKETS 101
+══════════════════════════════════════════════════ -->
+<section class="sec" id="s1">
+  <div class="sh">
+    <div class="sh-crumb">Module 02 · Foundation</div>
+    <div class="sh-title">MARKETS <span class="g">FROM ZERO</span></div>
+    <p class="sh-desc">If charts look like a cockpit right now — start here. This section builds the foundation everything else depends on. Every concept in the modules ahead builds on this one.</p>
+  </div>
+
+  <div class="vid-card">
+    <div class="vid-lbl">Candlestick Charts — Beginner Fast Track</div>
+    <a class="vid-a" href="https://www.youtube.com/watch?v=AOz1YPOKvEs" target="_blank" rel="noopener">
+      <img src="https://img.youtube.com/vi/AOz1YPOKvEs/maxresdefault.jpg" onerror="this.src='https://img.youtube.com/vi/AOz1YPOKvEs/hqdefault.jpg'" alt="Candlesticks" loading="lazy">
+      <div class="vid-overlay"><div class="vid-play"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></div><div class="vid-pill">How to Read Candlestick Charts FAST</div><div class="vid-cta">Click to watch on YouTube ↗</div></div>
+    </a>
+    <div class="vid-foot"><a href="https://www.youtube.com/watch?v=AOz1YPOKvEs" target="_blank">Open directly →</a></div>
+  </div>
+
+  <div class="concept">
+    <div class="concept-h"><div class="concept-icon ci-g">📈</div><div class="concept-title">What Is a Market?</div><div class="concept-tag">Foundation</div></div>
+    <div class="def-box">
+      <div class="def-label">Simple Definition</div>
+      <div class="def-text">A market is an auction. Millions of buyers and sellers agree on prices in real time. More buyers than sellers → price goes UP. More sellers than buyers → price goes DOWN. Every chart, every candle, every move — is just this principle playing out.</div>
+    </div>
+    <div class="grid-2">
+      <div class="mini-card"><div class="mini-label g">Going LONG (Buying)</div><div class="mini-text">You believe price will go UP. You buy at a lower price, sell at a higher price. On NQ: each point = $20 profit (or $2 on MNQ). Simple.</div></div>
+      <div class="mini-card"><div class="mini-label r">Going SHORT (Selling)</div><div class="mini-text">You believe price will go DOWN. You sell at a higher price, buy back lower. Works exactly like going long — just in reverse direction.</div></div>
+    </div>
+    <div class="callout gold"><strong>Start on MNQ — always.</strong> Micro E-mini Nasdaq = 1/10th the size of NQ. Each point = $2 instead of $20. Same setups, same strategy, same concepts — but a bad trade costs 10x less. Learn here. Scale when consistently profitable.</div>
+  </div>
+
+  <div class="div"></div>
+
+  <div class="concept">
+    <div class="concept-h"><div class="concept-icon ci-g">🕯️</div><div class="concept-title">Candlesticks — Reading the Story of Price</div><div class="concept-tag">Foundation</div></div>
+    <div class="pts">
+      <div class="pt g"><span class="pt-ic">▲</span><div><strong>Green (Bullish) Candle</strong> — Price went UP. Open is at the bottom of the body. Close is at the top. Wicks show the full high and low reached during that period.</div></div>
+      <div class="pt r"><span class="pt-ic">▼</span><div><strong>Red (Bearish) Candle</strong> — Price went DOWN. Open is at the top of the body. Close is at the bottom. Same wick logic as green candles.</div></div>
+      <div class="pt g"><span class="pt-ic">→</span><div><strong>Big body, tiny wicks</strong> — Strong conviction. One side dominated the entire period. Institutions were aggressive. This is energy you follow.</div></div>
+      <div class="pt y"><span class="pt-ic">→</span><div><strong>Long upper wick</strong> — Buyers pushed price up but sellers rejected it hard. Bearish signal — often a liquidity sweep above a swing high.</div></div>
+      <div class="pt d"><span class="pt-ic">→</span><div><strong>Long lower wick</strong> — Sellers pushed price down but buyers absorbed it all. Bullish signal — often a liquidity sweep below a swing low.</div></div>
+    </div>
+  </div>
+
+  <!-- ★ SIM 1: CANDLE QUIZ ★ -->
+  <div class="sim-zone">
+    <div class="sim-hd">
+      <span class="sim-tag">Practice Zone</span>
+      <span class="sim-title">CANDLE CHALLENGE</span>
+      <span class="sim-streak" id="s1-streak"></span>
+    </div>
+    <div class="sim-prompt" id="s1-prompt">Look at the candle below. What is it telling you about the market? Click the best answer.</div>
+    <div class="sim-cw"><canvas class="sim-canvas" id="s1-cvs" height="200"></canvas></div>
+    <div class="sim-answers" id="s1-answers">
+      <button class="sans-btn" onclick="s1Ans(this,'bull')">🟢 Bullish — buyers in control</button>
+      <button class="sans-btn" onclick="s1Ans(this,'bear')">🔴 Bearish — sellers in control</button>
+      <button class="sans-btn" onclick="s1Ans(this,'doji')">↔️ Indecision / Doji</button>
+      <button class="sans-btn" onclick="s1Ans(this,'rejH')">⬆️ Upper-wick rejection — bearish signal</button>
+      <button class="sans-btn" onclick="s1Ans(this,'rejL')">⬇️ Lower-wick rejection — bullish signal</button>
+    </div>
+    <div class="sim-fb" id="s1-fb"></div>
+    <div class="sim-actions">
+      <button class="snext-btn" onclick="s1Next()">Next Candle →</button>
+      <span class="sim-score" id="s1-score">1 / 8</span>
+    </div>
+  </div>
+
+  <div class="div"></div>
+
+  <div class="concept">
+    <div class="concept-h"><div class="concept-icon ci-gold">🏗️</div><div class="concept-title">Market Structure — The Language of Price</div><div class="concept-tag">Foundation</div></div>
+    <div class="vid-card">
+      <div class="vid-lbl">ICT Market Structure Essentials</div>
+      <a class="vid-a" href="https://www.youtube.com/watch?v=xGFCIUFxsbw" target="_blank" rel="noopener">
+        <img src="https://img.youtube.com/vi/xGFCIUFxsbw/maxresdefault.jpg" onerror="this.src='https://img.youtube.com/vi/xGFCIUFxsbw/hqdefault.jpg'" alt="Structure" loading="lazy">
+        <div class="vid-overlay"><div class="vid-play"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></div><div class="vid-pill">Essentials To ICT Market Structure</div><div class="vid-cta">Click to watch on YouTube ↗</div></div>
+      </a>
+      <div class="vid-foot"><a href="https://www.youtube.com/watch?v=xGFCIUFxsbw" target="_blank">Open directly →</a></div>
+    </div>
+    <div class="pts">
+      <div class="pt g"><span class="pt-ic">▲</span><div><strong>Uptrend = Higher Highs + Higher Lows (HH/HL).</strong> Each peak and each valley is above the last. Your bias = LONG. Only look for buy setups.</div></div>
+      <div class="pt r"><span class="pt-ic">▼</span><div><strong>Downtrend = Lower Highs + Lower Lows (LH/LL).</strong> Each peak and valley is below the last. Your bias = SHORT. Only look for sell setups.</div></div>
+      <div class="pt y"><span class="pt-ic">BOS</span><div><strong>Break of Structure</strong> — Price breaks a swing high in uptrend or swing low in downtrend. Trend continuing. Stay with the bias.</div></div>
+      <div class="pt d"><span class="pt-ic">CHoCH</span><div><strong>Change of Character</strong> — Price breaks AGAINST the current trend. Early warning of reversal. Watch for a new directional bias to establish.</div></div>
+    </div>
+  <!-- ★ SIM 2: STRUCTURE MAPPER ★ -->
+  <div class="sim-zone">
+    <div class="sim-hd">
+      <span class="sim-tag">Practice Zone</span>
+      <span class="sim-title">MARK THE STRUCTURE</span>
+    </div>
+    <div class="sim-prompt">Click candles to mark Swing Highs (peaks) and Swing Lows (valleys). Switch modes with the buttons below. Then press CHECK to see if you got it right.</div>
+    <div class="sim-controls">
+      <button class="sbtn-mode on" id="s2-sh-btn" onclick="s2Mode('sh')">⬆ Mark Swing Highs (Green)</button>
+      <button class="sbtn-mode" id="s2-sl-btn" onclick="s2Mode('sl')">⬇ Mark Swing Lows (Red)</button>
+    </div>
+    <div class="sim-cw"><canvas class="sim-canvas" id="s2-cvs" height="200"></canvas></div>
+    <div class="sim-fb" id="s2-fb"></div>
+    <div class="sim-actions">
+      <button class="scheck-btn" onclick="s2Check()">CHECK ANSWERS</button>
+      <button class="sreset-btn" onclick="s2Reset()">Reset</button>
+    </div>
+  </div>
+
+    <div class="callout"><strong>Your job before 9:30 AM:</strong> Look at the 15-min NQ chart. Is it HH/HL or LH/LL? Write "BIAS = LONG" or "SHORT." Never trade against this on session day. This one rule eliminates most losing trades.</div>
+  </div>
+
+  <div class="div"></div>
+
+  <div class="concept">
+    <div class="concept-h"><div class="concept-icon ci-r">⏰</div><div class="concept-title">Sessions &amp; Killzones — When to Trade</div><div class="concept-tag">Foundation</div></div>
+    <div class="vid-card">
+      <div class="vid-lbl">Ultimate Guide to ICT Killzones</div>
+      <a class="vid-a" href="https://www.youtube.com/watch?v=UVBtQKooOAU" target="_blank" rel="noopener">
+        <img src="https://img.youtube.com/vi/UVBtQKooOAU/maxresdefault.jpg" onerror="this.src='https://img.youtube.com/vi/UVBtQKooOAU/hqdefault.jpg'" alt="Killzones" loading="lazy">
+        <div class="vid-overlay"><div class="vid-play"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></div><div class="vid-pill">The ULTIMATE Guide To Session Killzones</div><div class="vid-cta">Click to watch on YouTube ↗</div></div>
+      </a>
+      <div class="vid-foot"><a href="https://www.youtube.com/watch?v=UVBtQKooOAU" target="_blank">Open directly →</a></div>
+    </div>
+    <table class="tbl">
+      <tr><th>Session</th><th>EST Time</th><th>Character</th><th>Action</th></tr>
+      <tr><td>Asian</td><td>8 PM – 3 AM</td><td>Slow, quiet, ranging</td><td>Sets overnight liquidity levels</td></tr>
+      <tr><td>London Open</td><td>3 AM – 5 AM</td><td>First big institutional move</td><td>Watch direction. FVGs created here.</td></tr>
+      <tr><td>NY Pre-Market</td><td>8 – 9:30 AM</td><td>Building pressure</td><td>Mark levels. Check news calendar.</td></tr>
+      <tr class="hr"><td>⭐ NY Open Killzone</td><td>9:30 – 11:00 AM</td><td>Highest volume, sharpest moves</td><td>THIS IS WHEN WE TRADE</td></tr>
+      <tr><td style="color:var(--red)">🚫 NY Lunch</td><td>11:30 AM – 1 PM</td><td>Low volume, choppy, no edge</td><td>Close the platform entirely</td></tr>
+      <tr><td>NY Afternoon</td><td>1:30 – 4 PM</td><td>Secondary volume</td><td>Skip until consistently profitable</td></tr>
+    </table>
+    <div class="callout red"><strong>News rule — non-negotiable:</strong> Check ForexFactory every morning before opening charts. NFP, CPI, FOMC, Fed speeches = no trading that day. These events can move NQ 100+ points in seconds and spike right through any stop loss.</div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════════════
+  03 · LIQUIDITY
+══════════════════════════════════════════════════ -->
+<section class="sec" id="s2">
+  <div class="sh">
+    <div class="sh-crumb">Module 03 · ICT Core</div>
+    <div class="sh-title">LIQUIDITY<br><span class="g">THE SECRET</span></div>
+    <p class="sh-desc">This is the concept that changes how you see the market forever. Once you understand where liquidity lives, you stop chasing breakouts and start trading the hunts.</p>
+  </div>
+
+  <div class="vid-card">
+    <div class="vid-lbl">ICT Liquidity — Full Simplified Guide</div>
+    <a class="vid-a" href="https://www.youtube.com/watch?v=CwyCXnFfR0s" target="_blank" rel="noopener">
+      <img src="https://img.youtube.com/vi/CwyCXnFfR0s/maxresdefault.jpg" onerror="this.src='https://img.youtube.com/vi/CwyCXnFfR0s/hqdefault.jpg'" alt="Liquidity" loading="lazy">
+      <div class="vid-overlay"><div class="vid-play"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></div><div class="vid-pill">ICT Liquidity Concepts Simplified &amp; Explained</div><div class="vid-cta">Click to watch on YouTube ↗</div></div>
+    </a>
+    <div class="vid-foot"><a href="https://www.youtube.com/watch?v=CwyCXnFfR0s" target="_blank">Open directly →</a></div>
+  </div>
+
+  <div class="concept">
+    <div class="concept-h"><div class="concept-icon ci-g">💧</div><div class="concept-title">What Is Liquidity?</div><div class="concept-tag">ICT Core</div></div>
+    <div class="def-box">
+      <div class="def-label">Definition</div>
+      <div class="def-text">Liquidity is where orders are sitting in the market, waiting to be triggered. Large institutions — hedge funds, banks, central banks — need to execute orders worth hundreds of millions. They cannot simply "click buy." The market doesn't have enough opposing orders at one price to fill their entire position. So they engineer price to move toward clusters of stop losses first — triggering those orders — then reverse in the true direction.</div>
+    </div>
+    <div class="grid-2">
+      <div class="card">
+        <div class="card-header"><div class="concept-icon ci-g">⬆️</div><div class="card-title">Buy-Side Liquidity (BSL)</div><span class="card-tag">Above Highs</span></div>
+        <p style="color:var(--muted);font-size:13.5px;line-height:1.7">Sits ABOVE swing highs and equal highs. These are the stop losses of short sellers. When price sweeps above a high, those stops trigger as buy orders — which institutions then sell into at premium prices. You'll see a wick above the high.</p>
+      </div>
+      <div class="card">
+        <div class="card-header"><div class="concept-icon ci-r">⬇️</div><div class="card-title">Sell-Side Liquidity (SSL)</div><span class="card-tag">Below Lows</span></div>
+        <p style="color:var(--muted);font-size:13.5px;line-height:1.7">Sits BELOW swing lows and equal lows. These are the stop losses of long traders. When price sweeps below a low, those stops trigger as sell orders — which institutions buy into at discounted prices. You'll see a wick below the low.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="div"></div>
+
+  <div class="concept">
+    <div class="concept-h"><div class="concept-icon ci-r">🎣</div><div class="concept-title">The Liquidity Sweep — Reading the Hunt</div><div class="concept-tag">ICT Core</div></div>
+    <div class="def-box red">
+      <div class="def-label">Key Insight</div>
+      <div class="def-text">A sweep happens when price briefly pierces a key high or low, triggers the stops, then immediately reverses. On a candle chart you see a long wick — the candle pokes through the level then closes back on the other side. This is NOT a failed breakout. This is an intentional institutional order collection.</div>
+    </div>
+    <div class="stepper" id="sweep-steps">
+      <div class="step-item open" onclick="ts(this)">
+        <div class="step-left"><div class="step-circle">1</div><div class="step-line"></div></div>
+        <div class="step-right"><div class="step-head">Price approaches a key level</div><div class="step-body"><p>The level has visible equal highs, a PDH/PDL, or a clear swing point. Retail traders have stacked stops here — this is the target. You should have this level already marked on your chart from your pre-market prep.</p><div class="hl g">Mark every morning: PDH, PDL, Asian session high/low, visible equal highs/lows on the 15m chart.</div></div></div>
+      </div>
+      <div class="step-item" onclick="ts(this)">
+        <div class="step-left"><div class="step-circle">2</div><div class="step-line"></div></div>
+        <div class="step-right"><div class="step-head">Price spikes through — the sweep</div><div class="step-body"><p>A wick forms above the high (or below the low). The candle body closes BACK INSIDE the range. Retail traders just got stopped out. Their stops became the orders institutions needed.</p><div class="hl y">This wick is your signal. The hunt is completing. Your attention should sharpen here.</div></div></div>
+      </div>
+      <div class="step-item" onclick="ts(this)">
+        <div class="step-left"><div class="step-circle">3</div><div class="step-line"></div></div>
+        <div class="step-right"><div class="step-head">Price reverses sharply — the real move</div><div class="step-body"><p>After collecting the stops, price reverses hard in the opposite direction. This is where the real institutional position is being deployed. The sweep was just the preparation.</p><div class="hl g">Bigger level swept = more powerful reversal that follows. PDH/PDL sweeps produce the most reliable setups in this strategy.</div></div></div>
+      </div>
+    </div>
+    <div class="pts" style="margin-top:16px">
+      <div class="pt g"><span class="pt-ic">①</span><div><strong>Previous Day High (PDH) and Low (PDL)</strong> — Primary targets. Mark before 9:30 AM. Price sweeps one on most NY sessions.</div></div>
+      <div class="pt g"><span class="pt-ic">②</span><div><strong>Asian Session High and Low</strong> — Overnight range. Frequently swept at NY open before the real move begins.</div></div>
+      <div class="pt g"><span class="pt-ic">③</span><div><strong>Equal Highs / Equal Lows</strong> — Two or more touches of the same level = massive stop cluster. The more touches, the stronger the magnetic pull.</div></div>
+      <div class="pt g"><span class="pt-ic">④</span><div><strong>Visible Swing Highs and Lows on 15m</strong> — Active structural points from the last 24–48 hours. Live liquidity targets.</div></div>
+    </div>
+    <div class="quote-card">
+      <div class="quote-text">"Price goes to liquidity. Always ask: where are the stops? That's where price is going next."</div>
+      <div class="quote-attr">— Movin Trades Core Principle</div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════════════
+  04 · FVG & iFVG
+══════════════════════════════════════════════════ -->
+<section class="sec" id="s3">
+  <div class="sh">
+    <div class="sh-crumb">Module 04 · ICT Core</div>
+    <div class="sh-title">FVG &amp; <span class="g">iFVG</span></div>
+    <p class="sh-desc">Liquidity tells you WHERE price is going. The iFVG tells you exactly HOW to get in — with a precise entry, a tight stop, and a defined target.</p>
+  </div>
+
+  <div class="vid-card">
+    <div class="vid-lbl">Master Fair Value Gaps in 5 Minutes</div>
+    <a class="vid-a" href="https://www.youtube.com/watch?v=zwvtv0gBSdc" target="_blank" rel="noopener">
+      <img src="https://img.youtube.com/vi/zwvtv0gBSdc/maxresdefault.jpg" onerror="this.src='https://img.youtube.com/vi/zwvtv0gBSdc/hqdefault.jpg'" alt="FVG" loading="lazy">
+      <div class="vid-overlay"><div class="vid-play"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></div><div class="vid-pill">Master Fair Value Gaps In JUST 5 Minutes</div><div class="vid-cta">Click to watch on YouTube ↗</div></div>
+    </a>
+    <div class="vid-foot"><a href="https://www.youtube.com/watch?v=zwvtv0gBSdc" target="_blank">Open directly →</a></div>
+  </div>
+
+  <div class="concept">
+    <div class="concept-h"><div class="concept-icon ci-g">📊</div><div class="concept-title">Fair Value Gap (FVG) — The Imbalance</div><div class="concept-tag">ICT Core</div></div>
+    <div class="def-box">
+      <div class="def-label">What Is a Fair Value Gap?</div>
+      <div class="def-text">A Fair Value Gap is a 3-candle pattern where price moved so fast it skipped an entire price zone — leaving a gap of untested prices. Candle 1's HIGH is below Candle 3's LOW (bullish FVG). The zone between them is the FVG. Markets tend to return to fill these imbalances because institutional algorithms are programmed to seek price efficiency.</div>
+    </div>
+    <div class="grid-2">
+      <div class="card"><div class="card-header"><div class="concept-icon ci-g">⬆️</div><div class="card-title">Bullish FVG</div><span class="card-tag">Support Zone</span></div><p style="color:var(--muted);font-size:13.5px;line-height:1.7">Created by a fast upward 3-candle move. The gap sits BELOW current price. When price returns to it, it often acts as support. This is where we look for LONG entries when the flip happens (iFVG).</p></div>
+      <div class="card"><div class="card-header"><div class="concept-icon ci-r">⬇️</div><div class="card-title">Bearish FVG</div><span class="card-tag">Resistance Zone</span></div><p style="color:var(--muted);font-size:13.5px;line-height:1.7">Created by a fast downward 3-candle move. The gap sits ABOVE current price. When price returns to it, it often acts as resistance. This is where we look for SHORT entries when the flip happens (iFVG).</p></div>
+    </div>
+    <div class="callout gold"><strong>How to mark a FVG on your chart:</strong> In TradeSea — Drawing Tools (left toolbar) → Rectangle → drag from Candle 1's high to Candle 3's low. That box is now your active FVG zone. Leave it on the chart until price fills it or it invalidates.</div>
+  </div>
+
+  <div class="div"></div>
+
+  <div class="concept">
+    <div class="concept-h"><div class="concept-icon ci-g">🔄</div><div class="concept-title">The iFVG — Where Your Entry Lives</div><div class="concept-tag">ICT Core</div></div>
+    <div class="vid-card">
+      <div class="vid-lbl">iFVG Strategy — Simplified</div>
+      <a class="vid-a" href="https://www.youtube.com/watch?v=gOTFa4aNF04" target="_blank" rel="noopener">
+        <img src="https://img.youtube.com/vi/gOTFa4aNF04/maxresdefault.jpg" onerror="this.src='https://img.youtube.com/vi/gOTFa4aNF04/hqdefault.jpg'" alt="iFVG" loading="lazy">
+        <div class="vid-overlay"><div class="vid-play"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></div><div class="vid-pill">I Simplified Fair Value Gaps to One Profitable Strategy</div><div class="vid-cta">Click to watch on YouTube ↗</div></div>
+      </a>
+      <div class="vid-foot"><a href="https://www.youtube.com/watch?v=gOTFa4aNF04" target="_blank">Open directly →</a></div>
+    </div>
+    <div class="def-box">
+      <div class="def-label">Inverse Fair Value Gap (iFVG)</div>
+      <div class="def-text">An iFVG occurs when price returns to a previously created FVG and instead of passing through it — it BOUNCES. The old FVG flips its role: a bearish FVG becomes support, a bullish FVG becomes resistance. This flip is your entry. Your stop goes just outside the zone. Your target is the next liquidity pool.</div>
+    </div>
+    <div class="stepper" id="ifvg-steps">
+      <div class="step-item open" onclick="ts(this)">
+        <div class="step-left"><div class="step-circle">1</div><div class="step-line"></div></div>
+        <div class="step-right"><div class="step-head">A FVG forms during the liquidity sweep move</div><div class="step-body"><p>Price sweeps a key level. During that fast move, a 3-candle FVG is created. Mark it immediately with a rectangle. This zone is now active and on your radar.</p><div class="hl g">Only mark FVGs created during or immediately after a liquidity sweep. These are Grade A. Random FVGs in the middle of a range are low probability — skip them.</div></div></div>
+      </div>
+      <div class="step-item" onclick="ts(this)">
+        <div class="step-left"><div class="step-circle">2</div><div class="step-line"></div></div>
+        <div class="step-right"><div class="step-head">Price reverses after the sweep</div><div class="step-body"><p>The liquidity hunt completes. Price begins moving in the opposite direction — retracing back toward your marked FVG zone. Watch it approach. Your finger is NOT on the trigger yet.</p></div></div>
+      </div>
+      <div class="step-item" onclick="ts(this)">
+        <div class="step-left"><div class="step-circle">3</div><div class="step-line"></div></div>
+        <div class="step-right"><div class="step-head">Price enters the FVG zone — watch for the flip</div><div class="step-body"><p>As price enters the old FVG, watch for rejection. A bearish FVG holding as support = the iFVG is active. Drop to the 1-minute chart now.</p><div class="hl y">You need to see price show reaction at the zone — not just touch it. Look for wicks forming, momentum slowing, or a small BOS forming on the 1-min.</div></div></div>
+      </div>
+      <div class="step-item" onclick="ts(this)">
+        <div class="step-left"><div class="step-circle">4</div><div class="step-line"></div></div>
+        <div class="step-right"><div class="step-head">1-min BOS confirms — pull the trigger</div><div class="step-body"><p>A 1-min candle closes in your direction forming a clear Break of Structure inside the iFVG zone. This is your signal. Press B (long) or S (short) in TradeSea Scalp Mode. Stop goes just below the iFVG low (for longs). Target = next liquidity pool.</p><div class="hl g">This is the complete trade. Every module has been building to this moment.</div></div></div>
+      </div>
+    </div>
+    <div class="callout red"><strong>Invalid setup signals:</strong> Price closes a full candle THROUGH the iFVG without bouncing | 15m HTF bias opposes the trade | Time is after 11:00 AM | Major news within 15 minutes | iFVG was previously tested and failed to hold</div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════════════
+  05 · ORDER FLOW
+══════════════════════════════════════════════════ -->
+<section class="sec" id="s4">
+  <div class="sh">
+    <div class="sh-crumb">Module 05 · Confirmation</div>
+    <div class="sh-title">ORDER <span class="g">FLOW</span></div>
+    <p class="sh-desc">The iFVG shows you where to look. Order flow tells you when the timing is right. It's your confirmation layer — the difference between anticipating a move and entering with evidence.</p>
+  </div>
+
+  <div class="vid-card">
+    <div class="vid-lbl">ICT Order Flow — Full Course</div>
+    <a class="vid-a" href="https://www.youtube.com/watch?v=MC0V9OtViPY" target="_blank" rel="noopener">
+      <img src="https://img.youtube.com/vi/MC0V9OtViPY/maxresdefault.jpg" onerror="this.src='https://img.youtube.com/vi/MC0V9OtViPY/hqdefault.jpg'" alt="Order Flow" loading="lazy">
+      <div class="vid-overlay"><div class="vid-play"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></div><div class="vid-pill">ICT/SMC Institutional Order Flow — Full Course</div><div class="vid-cta">Click to watch on YouTube ↗</div></div>
+    </a>
+    <div class="vid-foot"><a href="https://www.youtube.com/watch?v=MC0V9OtViPY" target="_blank">Open directly →</a></div>
+  </div>
+
+  <div class="concept">
+    <div class="concept-h"><div class="concept-icon ci-g">🌊</div><div class="concept-title">Reading Who's in Control</div><div class="concept-tag">Confirmation</div></div>
+    <div class="grid-2">
+      <div class="card">
+        <div class="card-header"><div class="concept-icon ci-g">🟢</div><div class="card-title">Bullish Order Flow</div><span class="card-tag">Long Signal</span></div>
+        <div class="pts"><div class="pt g"><span class="pt-ic">→</span><div>Strong green candles with tiny or no lower wicks</div></div><div class="pt g"><span class="pt-ic">→</span><div>Each pullback makes a <strong>Higher Low</strong> — buyers defending</div></div><div class="pt g"><span class="pt-ic">→</span><div>Bullish candles consistently bigger than the bearish ones</div></div><div class="pt g"><span class="pt-ic">→</span><div><strong>1-min BOS upward</strong> while price sits in the iFVG zone</div></div></div>
+      </div>
+      <div class="card">
+        <div class="card-header"><div class="concept-icon ci-r">🔴</div><div class="card-title">Bearish Order Flow</div><span class="card-tag">Short Signal</span></div>
+        <div class="pts"><div class="pt r"><span class="pt-ic">→</span><div>Strong red candles with tiny or no upper wicks</div></div><div class="pt r"><span class="pt-ic">→</span><div>Each bounce makes a <strong>Lower High</strong> — sellers capping</div></div><div class="pt r"><span class="pt-ic">→</span><div>Bearish candles consistently bigger than the bullish ones</div></div><div class="pt r"><span class="pt-ic">→</span><div><strong>1-min BOS downward</strong> while price sits in the iFVG zone</div></div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="div"></div>
+
+  <div class="concept">
+    <div class="concept-h"><div class="concept-icon ci-gold">📐</div><div class="concept-title">The Three-Timeframe System</div><div class="concept-tag">Confirmation</div></div>
+    <div class="grid-3">
+      <div class="mini-card"><div class="mini-label g">15-Minute — HTF Bias</div><div class="mini-text">Directional bias for the session. Bullish or bearish structure? This is your north star for the entire trading day. Never trade against it. No exceptions.</div></div>
+      <div class="mini-card"><div class="mini-label gold">5-Minute — The Setup</div><div class="mini-text">Watch the retracement forming. Confirm price is approaching your marked iFVG zone. This timeframe shows you the setup is developing as expected before you zoom in.</div></div>
+      <div class="mini-card"><div class="mini-label g">1-Minute — The Entry</div><div class="mini-text">The BOS on the 1-min while price is inside the iFVG = your trigger. This is the only timeframe used to execute the actual trade entry. All other timeframes set the context.</div></div>
+    </div>
+    <div class="callout gold"><strong>The hardest discipline in this strategy:</strong> When the 15m is bullish but you see a perfect-looking short on the 1m — skip it. Higher timeframe bias wins every single time without exception. If you break this rule consistently, you will lose money consistently.</div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════════════
+  06 · THE STRATEGY
+══════════════════════════════════════════════════ -->
+<section class="sec" id="s5">
+  <div class="sh">
+    <div class="sh-crumb">Module 06 · The Model</div>
+    <div class="sh-title">THE FULL <span class="g">STRATEGY</span></div>
+    <p class="sh-desc">Every element — mental game, structure, liquidity, FVG, order flow — combined into one repeatable process. Every trade follows this sequence. No exceptions. No improvisations.</p>
+  </div>
+
+  <div class="stat-row">
+    <div class="stat-card"><div class="stat-label">Win Rate (Backtested)</div><div class="stat-val" style="color:var(--acc)">80.26%</div><div class="stat-desc">213 trades on NQ Futures</div></div>
+    <div class="stat-card"><div class="stat-label">Avg Risk:Reward</div><div class="stat-val" style="color:var(--gold)">1:1</div><div class="stat-desc">Consistent across all setups</div></div>
+    <div class="stat-card"><div class="stat-label">Max Loss Streak</div><div class="stat-val" style="color:var(--red)">3</div><div class="stat-desc">Backtested maximum in a row</div></div>
+  </div>
+
+  <div class="vid-card">
+    <div class="vid-lbl">Live Trade — The Full Setup in Action</div>
+    <a class="vid-a" href="https://www.youtube.com/watch?v=2VbkC2kJALo" target="_blank" rel="noopener">
+      <img src="https://img.youtube.com/vi/2VbkC2kJALo/maxresdefault.jpg" onerror="this.src='https://img.youtube.com/vi/2VbkC2kJALo/hqdefault.jpg'" alt="Strategy" loading="lazy">
+      <div class="vid-overlay"><div class="vid-play"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></div><div class="vid-pill">The Full Liquidity Setup — Live Trade Walkthrough</div><div class="vid-cta">Click to watch on YouTube ↗</div></div>
+    </a>
+    <div class="vid-foot"><a href="https://www.youtube.com/watch?v=2VbkC2kJALo" target="_blank">Open directly →</a></div>
+  </div>
+
+  <div class="concept">
+    <div class="concept-h"><div class="concept-icon ci-gold">☀️</div><div class="concept-title">Pre-Market Preparation</div><div class="concept-tag">Daily Routine</div></div>
+    <div class="stepper" id="prep-steps">
+      <div class="step-item open" onclick="ts(this)"><div class="step-left"><div class="step-circle">8:45</div><div class="step-line"></div></div><div class="step-right"><div class="step-head">Economic Calendar Check</div><div class="step-body"><p>ForexFactory.com → filter for red events. If NFP, CPI, or FOMC is today, decide now whether you're trading. This decision is made before charts are opened — not at 9:28 when you're excited about a setup.</p></div></div></div>
+      <div class="step-item" onclick="ts(this)"><div class="step-left"><div class="step-circle">9:00</div><div class="step-line"></div></div><div class="step-right"><div class="step-head">Mark PDH, PDL, and Overnight Range</div><div class="step-body"><p>Draw horizontal lines on the 15-min chart: Previous Day High, Previous Day Low, Asian session high and low. These are your primary liquidity targets — price will likely sweep one of them today.<div class="hl g">In TradeSea: Drawing Tools → Horizontal Line → click at each level. Label them with the Text tool so you know what each line represents.</div></p></div></div></div>
+      <div class="step-item" onclick="ts(this)"><div class="step-left"><div class="step-circle">9:10</div><div class="step-line"></div></div><div class="step-right"><div class="step-head">Determine HTF Bias and Write It Down</div><div class="step-body"><p>15-min chart: HH/HL = LONG bias. LH/LL = SHORT bias. Check ALMA and McGinley indicators for confirmation. Write it on paper or a note: "BIAS = LONG / SHORT. Targets: PDH at [X] / PDL at [Y]."</p><div class="hl g">Writing it makes it real. It commits you to the bias before price moves and before your emotions can override it.</div></div></div>
+      <div class="step-item" onclick="ts(this)"><div class="step-left"><div class="step-circle">9:25</div><div class="step-line"></div></div><div class="step-right"><div class="step-head">Stop Drawing — Observe</div><div class="step-body"><p>Let the NY open happen for 3–5 minutes before reacting. Watch the initial direction. The market will show you its hand. The setups that form in the first 2 minutes of the open are often fake — let the algos settle.</p></div></div></div>
+    </div>
+  </div>
+
+  <div class="div"></div>
+
+  <div class="concept">
+    <div class="concept-h"><div class="concept-icon ci-g">✅</div><div class="concept-title">The Trade Checklist — All 7 Required</div><div class="concept-tag">Entry Rules</div></div>
+    <div class="cklist" id="exec-cl">
+      <div class="ck-item" onclick="ck(this)"><div class="ck-box">✓</div><div class="ck-text">⏰ <strong>Time:</strong> Between 9:30 AM and 11:00 AM EST only</div></div>
+      <div class="ck-item" onclick="ck(this)"><div class="ck-box">✓</div><div class="ck-text">📊 <strong>HTF Bias:</strong> 15-min shows clear HH/HL or LH/LL structure</div></div>
+      <div class="ck-item" onclick="ck(this)"><div class="ck-box">✓</div><div class="ck-text">💧 <strong>Liquidity Swept:</strong> A key high or low was taken out — visible wick through level</div></div>
+      <div class="ck-item" onclick="ck(this)"><div class="ck-box">✓</div><div class="ck-text">⚡ <strong>iFVG Present:</strong> Clear FVG in the retracement zone — already marked with rectangle</div></div>
+      <div class="ck-item" onclick="ck(this)"><div class="ck-box">✓</div><div class="ck-text">🌊 <strong>Order Flow:</strong> 1-min BOS in trade direction as price touches the iFVG</div></div>
+      <div class="ck-item" onclick="ck(this)"><div class="ck-box">✓</div><div class="ck-text">📏 <strong>Risk:Reward:</strong> Stop placement gives at least 1:1 to the next visible liquidity target</div></div>
+      <div class="ck-item" onclick="ck(this)"><div class="ck-box">✓</div><div class="ck-text">📅 <strong>No News:</strong> No high-impact events within the next 15 minutes</div></div>
+    </div>
+    <div class="callout red"><strong>All 7 must be checked.</strong> If even ONE is missing — there is no trade. This is not a suggestion. This IS the strategy. Every time you bypass this checklist, you are trading without an edge.</div>
+  </div>
+
+  <div class="div"></div>
+
+  <div class="concept">
+    <div class="concept-h"><div class="concept-icon ci-g">🎯</div><div class="concept-title">Entry · Stop · Target</div><div class="concept-tag">Execution</div></div>
+    <div class="grid-3">
+      <div class="mini-card"><div class="mini-label g">Entry</div><div class="mini-text">Enter on the 1-min BOS candle close while price is inside the iFVG zone. Press B (long) or S (short) in TradeSea Scalp Mode. Make sure lot size is set correctly before entering.</div></div>
+      <div class="mini-card"><div class="mini-label r">Stop Loss</div><div class="mini-text">A few ticks below the iFVG low (longs) or above the iFVG high (shorts). Place within 5 seconds of entry — no exceptions. If price fully closes through the zone after entry → exit immediately.</div></div>
+      <div class="mini-card"><div class="mini-label gold">Take Profit</div><div class="mini-text">Target the next liquidity pool: PDH, PDL, or equal highs/lows. Take 50% at 1:1. Move stop to breakeven. Let remainder run to the full liquidity target above/below.</div></div>
+    </div>
+    <div class="callout red"><strong>Do not move your stop further from entry.</strong> Ever. If price is heading toward your stop — let it stop you out. Small losses are part of the 80%+ win rate equation. Moving stops turns small losses into account-ending losses. One rule. Absolute.</div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════════════
+  07 · RISK
+══════════════════════════════════════════════════ -->
+<section class="sec" id="s6">
+  <div class="sh">
+    <div class="sh-crumb">Module 07 · Risk Management</div>
+    <div class="sh-title">RISK &amp; <span class="g">SIZING</span></div>
+    <p class="sh-desc">The best strategy in the world loses to poor risk management. This module is what keeps you in the game long enough for the edge to pay out consistently over time.</p>
+  </div>
+
+  <div class="concept">
+    <div class="concept-h"><div class="concept-icon ci-g">🔢</div><div class="concept-title">Position Sizing — The Math That Keeps You Alive</div><div class="concept-tag">Risk</div></div>
+    <div class="def-box">
+      <div class="def-label">The 1% Rule</div>
+      <div class="def-text">Never risk more than 1% of your account on a single trade. At 1% risk per trade with an 80%+ win rate, it is mathematically near-impossible to blow a funded account. Formula: Dollar Risk ÷ (Stop Loss in Points × Point Value) = Max Contracts.</div>
+    </div>
+    <div class="calc-wrap">
+      <div style="font-family:'JetBrains Mono',monospace;font-size:10px;color:var(--muted);text-transform:uppercase;letter-spacing:.12em;margin-bottom:16px">Position Size Calculator</div>
+      <div class="calc-row">
+        <div class="cf"><label>Account Size ($)</label><input type="number" id="acc" value="50000" oninput="calc()"></div>
+        <div class="cf"><label>Risk % Per Trade</label><input type="number" id="rp" value="1" step="0.1" oninput="calc()"></div>
+        <div class="cf"><label>Stop Loss (Points)</label><input type="number" id="sl" value="8" oninput="calc()"></div>
+        <div class="cf"><label>Contract</label><select id="ct" onchange="calc()"><option value="20">NQ — $20/pt</option><option value="2">MNQ — $2/pt</option></select></div>
+      </div>
+      <div class="calc-out">
+        <div class="co-item"><div class="co-val" id="cr1">$500</div><div class="co-lbl">Dollar Risk</div></div>
+        <div class="co-item"><div class="co-val" id="cr2">3</div><div class="co-lbl">Max Contracts</div></div>
+        <div class="co-item"><div class="co-val" id="cr3">$500</div><div class="co-lbl">Profit at 1:1</div></div>
+        <div class="co-item"><div class="co-val" id="cr4">$1,000</div><div class="co-lbl">Profit at 2:1</div></div>
+      </div>
+    </div>
+    <table class="tbl">
+      <tr><th>Account</th><th>Firm Daily Limit</th><th>Your Personal Limit</th><th>Trades Before Limit</th></tr>
+      <tr><td>$25,000</td><td>$1,250 (5%)</td><td style="color:var(--acc)">$500 (2%)</td><td>5 losses at 1% risk</td></tr>
+      <tr><td>$50,000</td><td>$2,500 (5%)</td><td style="color:var(--acc)">$1,000 (2%)</td><td>5 losses at 1% risk</td></tr>
+      <tr><td>$100,000</td><td>$5,000 (5%)</td><td style="color:var(--acc)">$2,000 (2%)</td><td>5 losses at 1% risk</td></tr>
+    </table>
+    <div class="callout"><strong>Set this now in TradeSea:</strong> Settings → Risk Settings → Daily Loss &amp; Profit Limits. This locks the platform automatically when you hit your limit. It removes the option to override yourself in a moment of frustration.</div>
+  </div>
+
+  <div class="div"></div>
+
+  <div class="concept">
+    <div class="concept-h"><div class="concept-icon ci-r">📉</div><div class="concept-title">Drawdown Protocol — Surviving the Hard Times</div><div class="concept-tag">Risk</div></div>
+    <div class="pts">
+      <div class="pt y"><span class="pt-ic">2❌</span><div><strong>After 2 consecutive losses — Review.</strong> Open your journal. Were all 7 checklist items present? Be honest. If yes = variance, keep going. If no = you deviated. Fix the behavior.</div></div>
+      <div class="pt y"><span class="pt-ic">3❌</span><div><strong>After 3 consecutive losses — Rest day.</strong> Do not trade the following day. Review all 3 trades. Give your brain a reset. A rest day is an investment in the next week's performance.</div></div>
+      <div class="pt r"><span class="pt-ic">⛔</span><div><strong>After hitting daily loss limit — Platform closed.</strong> Not minimized. Not watching. Closed. The session is completely over. What you do in the hour after a limit day shows your real discipline level.</div></div>
+      <div class="pt r"><span class="pt-ic">🚫</span><div><strong>Never increase size to "make it back."</strong> Revenge trading is the single fastest path to a blown account. The position sizing rules never change based on recent results. Never.</div></div>
+    </div>
+    <div class="quote-card">
+      <div class="quote-text">"The goal of a losing trade is to lose well — take the small loss, reset, and come back with a clear mind."</div>
+      <div class="quote-attr">— Mark Douglas · Trading in the Zone</div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════════════
+  08 · PROP FIRMS
+══════════════════════════════════════════════════ -->
+<section class="sec" id="s7">
+  <div class="sh">
+    <div class="sh-crumb">Module 08 · Getting Funded</div>
+    <div class="sh-title">PROP <span class="g">FIRMS</span></div>
+    <p class="sh-desc">Trade with institutional capital. Keep 80–90% of profits. The evaluation is not a profit competition — it is a risk management test. Pass it by not failing it.</p>
+  </div>
+
+  <div class="vid-card">
+    <div class="vid-lbl">Best Prop Firms for Futures Trading</div>
+    <a class="vid-a" href="https://www.youtube.com/watch?v=C7idUDZYDlc" target="_blank" rel="noopener">
+      <img src="https://img.youtube.com/vi/C7idUDZYDlc/maxresdefault.jpg" onerror="this.src='https://img.youtube.com/vi/C7idUDZYDlc/hqdefault.jpg'" alt="Prop Firms" loading="lazy">
+      <div class="vid-overlay"><div class="vid-play"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></div><div class="vid-pill">$1.2M Funded Trader Reveals Best Prop Firms</div><div class="vid-cta">Click to watch on YouTube ↗</div></div>
+    </a>
+    <div class="vid-foot"><a href="https://www.youtube.com/watch?v=C7idUDZYDlc" target="_blank">Open directly →</a></div>
+  </div>
+
+  <div class="concept">
+    <div class="concept-h"><div class="concept-icon ci-g">🏢</div><div class="concept-title">How Prop Firms Work</div><div class="concept-tag">Funded</div></div>
+    <div class="grid-2">
+      <div class="mini-card"><div class="mini-label g">What You Get</div><div class="mini-text">Funded account ($25k–$200k). 80–90% profit split. Scaling potential. Multiple accounts possible. Only the evaluation fee at risk — not your savings.</div></div>
+      <div class="mini-card"><div class="mini-label gold">The Evaluation</div><div class="mini-text">Hit 8–10% profit target. Stay within 5% daily drawdown. Stay within 10% max drawdown. Trade the minimum required days. Pass both phases = funded.</div></div>
+    </div>
+    <table class="tbl">
+      <tr><th>Firm</th><th>Payout</th><th>Drawdown</th><th>Best For</th></tr>
+      <tr class="hr"><td>⭐ Apex Trader Funding</td><td>90%</td><td>Trailing from peak</td><td>NQ/MNQ futures — best for this strategy</td></tr>
+      <tr class="hr"><td>⭐ TopStep</td><td>90%</td><td>Fixed dollar limit</td><td>Futures-only, easy to track daily limit</td></tr>
+      <tr><td>FTMO</td><td>80–90%</td><td>5% daily / 10% max</td><td>Most established globally</td></tr>
+      <tr><td>The Funded Trader</td><td>80%</td><td>5% daily / 12% max</td><td>Verify current payout status before purchasing</td></tr>
+    </table>
+    <div class="callout gold"><strong>Trailing drawdown warning:</strong> With trailing drawdown firms (like Apex), your drawdown limit trails your highest profit point. If you make $2,000 then lose it all back, you've consumed $2,000 of drawdown room. Understand this before you buy. Protect early profits aggressively.</div>
+  </div>
+
+  <div class="div"></div>
+
+  <div class="concept">
+    <div class="concept-h"><div class="concept-icon ci-g">✅</div><div class="concept-title">How to Pass — The Evaluation Blueprint</div><div class="concept-tag">Funded</div></div>
+    <div class="vid-card">
+      <div class="vid-lbl">How to Pass Any Prop Firm Evaluation</div>
+      <a class="vid-a" href="https://www.youtube.com/watch?v=TIkOqoMB1-0" target="_blank" rel="noopener">
+        <img src="https://img.youtube.com/vi/TIkOqoMB1-0/maxresdefault.jpg" onerror="this.src='https://img.youtube.com/vi/TIkOqoMB1-0/hqdefault.jpg'" alt="Pass Eval" loading="lazy">
+        <div class="vid-overlay"><div class="vid-play"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></div><div class="vid-pill">How to Pass Any Prop Firm Evaluation</div><div class="vid-cta">Click to watch on YouTube ↗</div></div>
+      </a>
+      <div class="vid-foot"><a href="https://www.youtube.com/watch?v=TIkOqoMB1-0" target="_blank">Open directly →</a></div>
+    </div>
+    <div class="stepper" id="eval-steps">
+      <div class="step-item open" onclick="ts(this)"><div class="step-left"><div class="step-circle">D1–3</div><div class="step-line"></div></div><div class="step-right"><div class="step-head">Trade at 50–75% of normal size</div><div class="step-body"><p>Your only goal for the first 3 days is zero violations. Get comfortable with the account rules. Understand the drawdown mechanics. Small profits are fine. Surviving these days intact IS winning.</p><div class="hl g">The evaluation is a risk management test — not a profit maximization contest. The firms want to see that you won't blow up. Prove it by not blowing up.</div></div></div></div>
+      <div class="step-item" onclick="ts(this)"><div class="step-left"><div class="step-circle">D4+</div><div class="step-line"></div></div><div class="step-right"><div class="step-head">Normal sizing if P&amp;L is positive</div><div class="step-body"><p>You have a cushion now. A normal bad day cannot threaten the evaluation. Trade your standard size with confidence. Stay consistent with the process that got you to this point.</p></div></div></div>
+      <div class="step-item" onclick="ts(this)"><div class="step-left"><div class="step-circle">Near Target</div><div class="step-line"></div></div><div class="step-right"><div class="step-head">Reduce to 50% size</div><div class="step-body"><p>If you need 2% more profit to pass — cut position size in half. A smaller profit still passes. The fee you paid and the work you've done are now protected. Don't reach for max profit here.</p><div class="hl y">Tiny win = evaluation passed. Greed at the finish line = evaluation failed. Protect what you've built.</div></div></div></div>
+      <div class="step-item" onclick="ts(this)"><div class="step-left"><div class="step-circle">Bad Day</div><div class="step-line"></div></div><div class="step-right"><div class="step-head">Stop at your 2.5% personal limit</div><div class="step-body"><p>Not "one more to recover it." Close the platform. The evaluation is still there tomorrow. Evaluations are failed one revenge trade at a time — not one bad setup at a time.</p></div></div></div>
+    </div>
+    <div class="callout red"><strong>#1 reason evaluations fail:</strong> Hitting the daily drawdown limit on one bad day from revenge trading after an initial loss. Not bad setups. Not bad strategy. Emotional response to the first loss of the day. The psychology module is not separate from this module — it IS this module.</div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════════════
+  09 · PLAYBOOK
+══════════════════════════════════════════════════ -->
+<section class="sec" id="s8">
+  <div class="sh">
+    <div class="sh-crumb">Module 09 · Your Playbook</div>
+    <div class="sh-title">THE <span class="g">PLAYBOOK</span></div>
+    <p class="sh-desc">Everything in one place. Your daily schedule, master checklists, resources, and next steps. This is the page you come back to every morning.</p>
+  </div>
+
+  <div class="concept">
+    <div class="concept-h"><div class="concept-icon ci-gold">📅</div><div class="concept-title">The Daily Schedule</div><div class="concept-tag">Routine</div></div>
+    <table class="tbl">
+      <tr><th>Time (EST)</th><th>Activity</th><th>Why</th></tr>
+      <tr><td>7:00 AM</td><td>Wake. No screens for 30 min. Water, food.</td><td>Cortisol peaks at wake. Let it settle before market stress.</td></tr>
+      <tr><td>8:30 AM</td><td>Economic calendar — ForexFactory.com</td><td>Flag all red events. Decide if you're trading today.</td></tr>
+      <tr><td>8:45 AM</td><td>Mark PDH, PDL, Asian range. Determine bias.</td><td>Pre-market prep complete before price starts moving.</td></tr>
+      <tr><td>9:25 AM</td><td>Read trading rules. 5 slow breaths.</td><td>Prime your mind for disciplined execution.</td></tr>
+      <tr><td>9:30 AM</td><td>Session opens — watch 3–5 mins first</td><td>Let the open print. See initial direction. Don't react.</td></tr>
+      <tr class="hr"><td>9:35 – 11:00 AM</td><td>Active trading — setup only, no forcing</td><td>Your edge window. Execute the process or observe.</td></tr>
+      <tr><td>11:00 AM</td><td>Close the platform — not minimize, CLOSE</td><td>Protect morning results. Lunch chop destroys discipline.</td></tr>
+      <tr><td>11:30 AM</td><td>Journal every trade and every pass</td><td>Without data you make the same mistakes forever.</td></tr>
+    </table>
+  </div>
+
+  <div class="div"></div>
+
+  <div class="concept">
+    <div class="concept-h"><div class="concept-icon ci-g">✅</div><div class="concept-title">Master Daily Checklist</div><div class="concept-tag">Routine</div></div>
+    <div class="cklist" id="master-cl">
+      <div class="ck-item" onclick="ck(this)"><div class="ck-box">✓</div><div class="ck-text">I checked the economic calendar before opening charts</div></div>
+      <div class="ck-item" onclick="ck(this)"><div class="ck-box">✓</div><div class="ck-text">I marked PDH, PDL, and the Asian range on my 15m chart</div></div>
+      <div class="ck-item" onclick="ck(this)"><div class="ck-box">✓</div><div class="ck-text">I wrote down my HTF bias before 9:30 AM</div></div>
+      <div class="ck-item" onclick="ck(this)"><div class="ck-box">✓</div><div class="ck-text">I only traded between 9:30 AM and 11:00 AM</div></div>
+      <div class="ck-item" onclick="ck(this)"><div class="ck-box">✓</div><div class="ck-text">All 7 trade checklist items were present on every trade I took</div></div>
+      <div class="ck-item" onclick="ck(this)"><div class="ck-box">✓</div><div class="ck-text">I did not move my stop loss further from entry on any trade</div></div>
+      <div class="ck-item" onclick="ck(this)"><div class="ck-box">✓</div><div class="ck-text">I did not revenge trade after any loss</div></div>
+      <div class="ck-item" onclick="ck(this)"><div class="ck-box">✓</div><div class="ck-text">I closed the platform at 11:00 AM and did not reopen during lunch</div></div>
+      <div class="ck-item" onclick="ck(this)"><div class="ck-box">✓</div><div class="ck-text">I journaled my trades (and any passes) after the session</div></div>
+    </div>
+  </div>
+
+  <div class="div"></div>
+
+  <div class="concept">
+    <div class="concept-h"><div class="concept-icon ci-g">🔗</div><div class="concept-title">Resources &amp; Next Steps</div><div class="concept-tag">Keep Going</div></div>
+    <div class="grid-2">
+      <div class="card"><div class="card-header"><div class="concept-icon ci-g">🌐</div><div class="card-title">InnerCircleTrader.net</div></div><p style="color:var(--muted);font-size:13.5px;line-height:1.7">100+ free ICT tutorials. The official source material for every concept in this curriculum.</p><div style="margin-top:14px"><a href="https://innercircletrader.net" target="_blank" style="font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--acc);text-decoration:none;border:1px solid rgba(125,255,0,0.25);padding:6px 14px;border-radius:6px;">innercircletrader.net →</a></div></div>
+      <div class="card"><div class="card-header"><div class="concept-icon ci-acc">💬</div><div class="card-title">Movin Trades Community</div></div><p style="color:var(--muted);font-size:13.5px;line-height:1.7">Live community on Whop. Real setups shared daily. Accountability partners. Post your charts, get feedback, stay consistent. The fastest way to improve is alongside other traders working the same process.</p><div style="margin-top:14px"><a href="https://whop.com" target="_blank" style="font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--acc);text-decoration:none;border:1px solid rgba(125,255,0,0.25);padding:6px 14px;border-radius:6px;">Join Community on Whop →</a></div></div>
+      <div class="card"><div class="card-header"><div class="concept-icon ci-g">🖥️</div><div class="card-title">TradeSea™ Station</div></div><p style="color:var(--muted);font-size:13.5px;line-height:1.7">Your trading platform. TradingView charts + Rithmic execution. Open it for every session.</p><div style="margin-top:14px"><a href="https://app.tradesea.ai" target="_blank" style="font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--acc);text-decoration:none;border:1px solid rgba(125,255,0,0.25);padding:6px 14px;border-radius:6px;">app.tradesea.ai →</a></div></div>
+      <div class="card"><div class="card-header"><div class="concept-icon ci-gold">📅</div><div class="card-title">ForexFactory Calendar</div></div><p style="color:var(--muted);font-size:13.5px;line-height:1.7">Check for red events every single morning before opening charts. Non-negotiable. One news event can end an entire prop firm evaluation.</p><div style="margin-top:14px"><a href="https://www.forexfactory.com/calendar" target="_blank" style="font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--acc);text-decoration:none;border:1px solid rgba(125,255,0,0.25);padding:6px 14px;border-radius:6px;">forexfactory.com →</a></div></div>
+    </div>
+    <div class="quote-card">
+      <div class="quote-text">"The trader who makes it is not the one with the best strategy. It's the one who keeps showing up, follows the rules, loses well, and improves — until the edge compounds into real wealth."</div>
+      <div class="quote-attr">— Movin Trades · Learn. Trade. Elevate.</div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════════════
+  SIM STYLES
+══════════════════════════════════════════════════ -->
+<style>
+.sim-zone{background:#04080a;border:1px solid #162016;border-radius:14px;padding:22px 24px;margin:28px 0;overflow:hidden}
+.sim-hd{display:flex;align-items:center;gap:10px;margin-bottom:12px;flex-wrap:wrap}
+.sim-tag{font-family:'JetBrains Mono',monospace;font-size:9px;background:rgba(125,255,0,0.08);border:1px solid rgba(125,255,0,0.22);color:#7dff00;padding:3px 10px;border-radius:20px;letter-spacing:.12em;text-transform:uppercase}
+.sim-title{font-family:'Bebas Neue',sans-serif;font-size:20px;color:#ddeedd;letter-spacing:.04em}
+.sim-streak{font-family:'Bebas Neue',sans-serif;font-size:22px;color:#7dff00;margin-left:auto}
+.sim-prompt{font-size:13px;color:#8ea8a0;margin-bottom:16px;line-height:1.6;padding:12px 16px;background:#060e08;border-radius:8px;border-left:2px solid #162016}
+.sim-cw{border-radius:10px;overflow:hidden;background:#030604;border:1px solid #0a1208;margin-bottom:14px;position:relative;cursor:crosshair}
+.sim-canvas{display:block;width:100%}
+.sim-progress-wrap{background:#0a1208;border-radius:20px;height:4px;margin-bottom:14px}
+.sim-progress-fill{height:4px;border-radius:20px;background:#7dff00;transition:width .3s}
+.sim-controls{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+.sbtn-mode{padding:7px 16px;border:1px solid #162016;border-radius:6px;background:transparent;color:#5a7a5a;font-family:'JetBrains Mono',monospace;font-size:10px;cursor:pointer;letter-spacing:.08em;transition:all .15s;text-transform:uppercase}
+.sbtn-mode:hover{border-color:#283828;color:#8ea8a0}
+.sbtn-mode.on{border-color:#7dff00;color:#7dff00;background:rgba(125,255,0,0.07)}
+.sbtn-mode.ron{border-color:#ff3e3e;color:#ff3e3e;background:rgba(255,62,62,0.07)}
+.sim-answers{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+.sans-btn{flex:1;min-width:130px;padding:10px 14px;border:1px solid #162016;border-radius:8px;background:#060e08;color:#8ea8a0;font-family:'Inter',sans-serif;font-size:12.5px;cursor:pointer;transition:all .15s;text-align:center}
+.sans-btn:hover{border-color:#283828;color:#ddeedd}
+.sans-btn.ok{border-color:#7dff00 !important;background:rgba(125,255,0,0.09);color:#7dff00 !important}
+.sans-btn.bad{border-color:#ff3e3e !important;background:rgba(255,62,62,0.07);color:#ff3e3e !important}
+.sans-btn:disabled{opacity:.6;cursor:default}
+.sim-fb{padding:12px 16px;border-radius:8px;font-size:13px;line-height:1.6;margin-bottom:12px;display:none}
+.sim-fb.show{display:block}
+.sim-fb.ok{background:rgba(125,255,0,0.06);border:1px solid rgba(125,255,0,0.18);color:#aee870}
+.sim-fb.bad{background:rgba(255,62,62,0.06);border:1px solid rgba(255,62,62,0.18);color:#d46060}
+.sim-fb.info{background:rgba(240,192,64,0.06);border:1px solid rgba(240,192,64,0.18);color:#c8a840}
+.sim-actions{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.snext-btn{padding:9px 20px;border:1px solid rgba(125,255,0,0.25);border-radius:7px;background:transparent;color:#7dff00;font-family:'JetBrains Mono',monospace;font-size:10px;cursor:pointer;letter-spacing:.1em;text-transform:uppercase;transition:all .15s}
+.snext-btn:hover{background:rgba(125,255,0,0.07)}
+.scheck-btn{padding:9px 20px;border:none;border-radius:7px;background:#7dff00;color:#000;font-family:'Bebas Neue',sans-serif;font-size:16px;cursor:pointer;letter-spacing:.06em;transition:opacity .15s}
+.scheck-btn:hover{opacity:.88}
+.sreset-btn{padding:9px 20px;border:1px solid #162016;border-radius:7px;background:transparent;color:#5a7a5a;font-family:'JetBrains Mono',monospace;font-size:10px;cursor:pointer;letter-spacing:.08em;text-transform:uppercase;transition:all .15s}
+.sreset-btn:hover{color:#8ea8a0;border-color:#283828}
+.sim-score{font-family:'JetBrains Mono',monospace;font-size:10px;color:#5a7a5a;margin-left:auto}
+.sim4-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:14px}
+.sim4-choice-wrap{cursor:pointer}
+.sim4-choice-wrap:hover .sim4-clabel{color:#ddeedd}
+.sim4-clabel{font-family:'Bebas Neue',sans-serif;font-size:14px;color:#5a7a5a;text-align:center;margin-top:6px;letter-spacing:.06em;transition:color .15s}
+.sim4-choice-wrap.ok .sim4-clabel{color:#7dff00}
+.sim4-choice-wrap.bad .sim4-clabel{color:#ff3e3e}
+</style>
+
+<div class="footer">
+  <span>MOVIN TRADES</span> · Learn. Trade. Elevate. · Zero to Funded Course<br>
+  For educational purposes only. Not financial advice. Past performance and backtested results are not indicative of future results. Trading futures involves substantial risk of loss. Only trade with capital you can afford to lose.
+</div>
+
+<script>
+const secs = document.querySelectorAll('.sec');
+const nbs  = document.querySelectorAll('.nb');
+const hmods= document.querySelectorAll('.hmod');
+
+function show(i){
+  secs.forEach((s,j)=>s.classList.toggle('on',j===i));
+  nbs.forEach((b,j)=>b.classList.toggle('on',j===i));
+  hmods.forEach((m,j)=>m.classList.toggle('on',j===i));
+  document.querySelector('.nav').scrollIntoView({behavior:'smooth'});
+}
+function jumpTo(i,el){
+  show(i);
+  document.querySelector('.nav').scrollIntoView({behavior:'smooth'});
+}
+
+function ts(el){
+  const parent=el.closest('.stepper');
+  parent.querySelectorAll('.step-item').forEach(s=>{if(s!==el)s.classList.remove('open')});
+  el.classList.toggle('open');
+}
+function ck(el){el.classList.toggle('done');}
+
+function calc(){
+  const a=+document.getElementById('acc')?.value||50000;
+  const r=+document.getElementById('rp')?.value||1;
+  const s=+document.getElementById('sl')?.value||8;
+  const p=+document.getElementById('ct')?.value||20;
+  const d=a*(r/100),c=Math.floor(d/(s*p)),pr=c*s*p;
+  const set=(id,v)=>{const e=document.getElementById(id);if(e)e.textContent=v};
+  set('cr1','$'+d.toFixed(0));
+  set('cr2',c>0?c:'< 1');
+  set('cr3',c>0?'$'+pr.toFixed(0):'—');
+  set('cr4',c>0?'$'+(pr*2).toFixed(0):'—');
+}
+</script>
+</body>
+</html>
