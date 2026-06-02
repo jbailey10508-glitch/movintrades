@@ -229,9 +229,334 @@ body{background:var(--bg);color:var(--txt);font-family:'Inter',sans-serif;font-s
   .footer{padding:32px 20px}
 }
 
+/* ── DASHBOARD ── */
+.dash-inner{max-width:1100px;margin:0 auto;padding:60px 64px 40px}
+.level-row{display:flex;align-items:center;gap:16px;margin-bottom:24px;flex-wrap:wrap}
+.level-badge{display:inline-flex;align-items:center;gap:10px;background:linear-gradient(135deg,rgba(125,255,0,0.12),rgba(0,223,110,0.06));border:1px solid rgba(125,255,0,0.35);border-radius:100px;padding:8px 22px}
+.level-num{font-family:'Bebas Neue',sans-serif;font-size:32px;color:var(--acc);line-height:1}
+.level-title-txt{font-size:11px;color:#9ab8a0;font-weight:600;letter-spacing:.08em;text-transform:uppercase}
+.xp-wrap{flex:1;min-width:200px}
+.xp-label-row{display:flex;justify-content:space-between;font-family:'JetBrains Mono',monospace;font-size:9px;color:var(--muted);margin-bottom:6px;letter-spacing:.1em;text-transform:uppercase}
+.xp-track{height:8px;background:var(--b1);border-radius:100px;overflow:hidden}
+.xp-fill{height:100%;background:linear-gradient(90deg,var(--acc),var(--grn));border-radius:100px;transition:width .6s ease}
+.dash-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:28px}
+.dstat{background:var(--s2);border:1px solid var(--b1);border-radius:var(--r-md);padding:18px 14px;text-align:center;transition:border-color .2s}
+.dstat:hover{border-color:var(--b3)}
+.dstat-val{font-family:'Bebas Neue',sans-serif;font-size:36px;line-height:1;margin-bottom:4px}
+.dstat-lbl{font-family:'JetBrains Mono',monospace;font-size:9px;color:var(--muted);text-transform:uppercase;letter-spacing:.12em}
+.overall-bar-wrap{background:var(--s2);border:1px solid var(--b1);border-radius:var(--r-md);padding:18px 22px;margin-bottom:24px;display:flex;align-items:center;gap:20px}
+.ob-label{font-family:'JetBrains Mono',monospace;font-size:10px;color:var(--muted);text-transform:uppercase;letter-spacing:.12em;white-space:nowrap}
+.ob-track{flex:1;height:10px;background:var(--b1);border-radius:100px;overflow:hidden}
+.ob-fill{height:100%;background:linear-gradient(90deg,var(--acc),var(--grn));border-radius:100px;transition:width .6s ease}
+.ob-pct{font-family:'Bebas Neue',sans-serif;font-size:22px;color:var(--acc);white-space:nowrap}
+.next-action-card{background:linear-gradient(135deg,rgba(125,255,0,0.06),rgba(0,223,110,0.03));border:1px solid rgba(125,255,0,0.25);border-radius:var(--r-lg);padding:22px 28px;margin-bottom:24px;display:flex;align-items:center;gap:20px;cursor:pointer;transition:all .2s}
+.next-action-card:hover{border-color:var(--acc);transform:translateY(-1px)}
+.na-icon{font-size:32px;flex-shrink:0}
+.na-label{font-family:'JetBrains Mono',monospace;font-size:9px;color:var(--acc);text-transform:uppercase;letter-spacing:.14em;margin-bottom:4px}
+.na-title{font-size:16px;font-weight:700;color:var(--txt)}
+.na-desc{font-size:13px;color:var(--muted);margin-top:2px}
+.na-arrow{margin-left:auto;font-size:22px;color:var(--acc);flex-shrink:0}
+.checkin-banner{background:var(--s2);border:1px solid var(--b2);border-radius:var(--r-md);padding:16px 22px;margin-bottom:28px;display:flex;align-items:center;gap:16px;cursor:pointer;transition:all .2s}
+.checkin-banner:hover{border-color:var(--gold);background:rgba(240,192,64,0.04)}
+.cb-icon{font-size:26px}
+.cb-title{font-weight:700;color:var(--txt);font-size:14px}
+.cb-sub{font-size:12px;color:var(--muted)}
+.cb-cta{margin-left:auto;font-family:'JetBrains Mono',monospace;font-size:10px;color:var(--gold);border:1px solid rgba(240,192,64,0.3);border-radius:6px;padding:6px 14px;letter-spacing:.08em;white-space:nowrap}
+.mod-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-bottom:32px}
+.mod-card{background:var(--s1);border:1px solid var(--b1);border-radius:var(--r-lg);padding:24px;cursor:pointer;transition:all .2s;position:relative;overflow:hidden}
+.mod-card::before{content:'';position:absolute;inset:0;background:linear-gradient(135deg,rgba(125,255,0,0.04),transparent);opacity:0;transition:opacity .2s}
+.mod-card:hover{border-color:var(--acc);transform:translateY(-3px);box-shadow:0 12px 40px rgba(0,0,0,.4)}
+.mod-card:hover::before{opacity:1}
+.mod-card.mc-done{border-color:rgba(125,255,0,0.3);background:rgba(125,255,0,0.02)}
+.mc-top{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:14px}
+.mc-num{font-family:'JetBrains Mono',monospace;font-size:10px;color:var(--muted);letter-spacing:.12em}
+.mc-badge{font-family:'JetBrains Mono',monospace;font-size:9px;padding:3px 10px;border-radius:100px;letter-spacing:.08em}
+.mc-badge.done{background:rgba(125,255,0,0.12);color:var(--acc);border:1px solid rgba(125,255,0,0.3)}
+.mc-badge.pending{background:var(--s2);color:var(--muted);border:1px solid var(--b2)}
+.mc-icon{font-size:28px;margin-bottom:10px;display:block}
+.mc-name{font-family:'Bebas Neue',sans-serif;font-size:20px;letter-spacing:.04em;color:var(--txt);margin-bottom:6px}
+.mc-desc{font-size:12px;color:var(--muted);line-height:1.5;margin-bottom:14px}
+.mc-pbar-wrap{height:4px;background:var(--b1);border-radius:100px;overflow:hidden;margin-bottom:8px}
+.mc-pbar{height:100%;background:var(--acc);border-radius:100px;transition:width .4s ease}
+.mc-topics{font-family:'JetBrains Mono',monospace;font-size:9px;color:var(--muted);letter-spacing:.08em}
+.achievements-section{margin-bottom:40px}
+.ach-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.ach-badge{background:var(--s2);border:1px solid var(--b1);border-radius:var(--r-md);padding:16px 14px;text-align:center;transition:all .2s}
+.ach-badge.unlocked{border-color:rgba(240,192,64,0.4);background:rgba(240,192,64,0.04)}
+.ach-badge.unlocked .ach-icon{opacity:1}
+.ach-badge.unlocked .ach-name{color:var(--gold)}
+.ach-icon{font-size:26px;margin-bottom:8px;display:block;opacity:.25;transition:opacity .3s}
+.ach-name{font-size:11px;font-weight:600;color:var(--muted);line-height:1.3}
+.ach-desc{font-size:10px;color:var(--dim);margin-top:4px;line-height:1.4}
+
+/* ── COMPLETION BUTTON ── */
+.module-complete-wrap{margin:40px 0 0;background:linear-gradient(135deg,rgba(125,255,0,0.06),rgba(0,223,110,0.03));border:1px solid rgba(125,255,0,0.2);border-radius:var(--r-xl);padding:28px 32px;text-align:center}
+.mcw-title{font-family:'Bebas Neue',sans-serif;font-size:28px;letter-spacing:.04em;margin-bottom:6px}
+.mcw-sub{font-size:13px;color:var(--muted);margin-bottom:20px}
+.complete-btn{display:inline-flex;align-items:center;gap:10px;background:var(--acc);color:#000;border:none;border-radius:var(--r-md);padding:14px 32px;font-family:'Bebas Neue',sans-serif;font-size:20px;letter-spacing:.06em;cursor:pointer;transition:all .2s}
+.complete-btn:hover{opacity:.88;transform:translateY(-1px)}
+.complete-btn.done{background:var(--b2);color:var(--muted);cursor:default}
+.complete-btn.done:hover{transform:none;opacity:1}
+
+/* ── QUIZ ── */
+.quiz-zone{background:var(--s1);border:1px solid var(--b2);border-radius:var(--r-xl);padding:32px;margin:24px 0 0}
+.quiz-header{text-align:center;margin-bottom:28px}
+.quiz-badge{display:inline-block;font-family:'JetBrains Mono',monospace;font-size:9px;background:rgba(125,255,0,0.08);border:1px solid rgba(125,255,0,0.25);color:var(--acc);padding:4px 14px;border-radius:100px;letter-spacing:.14em;text-transform:uppercase;margin-bottom:12px}
+.quiz-title{font-family:'Bebas Neue',sans-serif;font-size:36px;letter-spacing:.04em;color:var(--txt);margin-bottom:6px}
+.quiz-sub{font-size:13px;color:var(--muted)}
+.quiz-q{margin-bottom:24px;background:var(--s2);border:1px solid var(--b1);border-radius:var(--r-lg);padding:22px 24px}
+.q-num{font-family:'JetBrains Mono',monospace;font-size:9px;color:var(--muted);letter-spacing:.12em;text-transform:uppercase;margin-bottom:10px}
+.q-text{font-size:15px;font-weight:600;color:var(--txt);margin-bottom:16px;line-height:1.5}
+.q-opts{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.q-btn{background:var(--s3);border:1px solid var(--b2);border-radius:var(--r-sm);padding:12px 16px;color:#8ea8a0;font-size:13px;font-family:'Inter',sans-serif;cursor:pointer;text-align:left;transition:all .15s;line-height:1.4}
+.q-btn:hover{border-color:var(--b3);color:var(--txt)}
+.q-btn:disabled{cursor:default}
+.q-btn.correct{border-color:var(--acc)!important;background:rgba(125,255,0,0.08)!important;color:var(--acc)!important}
+.q-btn.wrong{border-color:var(--red)!important;background:rgba(255,62,62,0.06)!important;color:var(--red)!important}
+.q-feedback{margin-top:12px;padding:10px 14px;border-radius:var(--r-sm);font-size:13px;line-height:1.5;display:none}
+.q-feedback.show{display:block}
+.q-feedback.ok{background:rgba(125,255,0,0.06);border:1px solid rgba(125,255,0,0.2);color:#aee870}
+.q-feedback.bad{background:rgba(255,62,62,0.06);border:1px solid rgba(255,62,62,0.2);color:#d46060}
+.quiz-result{text-align:center;padding:20px;display:none}
+.quiz-result.show{display:block}
+.qr-badge{font-family:'Bebas Neue',sans-serif;font-size:42px;color:var(--acc)}
+.qr-sub{font-size:13px;color:var(--muted);margin-top:4px}
+
+/* ── MODALS ── */
+.modal-overlay{position:fixed;inset:0;z-index:9000;background:rgba(0,0,0,.85);display:none;align-items:center;justify-content:center;padding:20px;backdrop-filter:blur(4px)}
+.modal-overlay.open{display:flex}
+.modal-box{background:var(--s1);border:1px solid var(--b2);border-radius:var(--r-xl);width:100%;max-width:560px;max-height:90vh;overflow-y:auto;padding:32px;position:relative}
+.modal-close{position:absolute;top:16px;right:16px;background:var(--s2);border:1px solid var(--b2);border-radius:8px;width:32px;height:32px;display:flex;align-items:center;justify-content:center;font-size:16px;cursor:pointer;color:var(--muted);transition:all .15s}
+.modal-close:hover{color:var(--txt);border-color:var(--b3)}
+.modal-title{font-family:'Bebas Neue',sans-serif;font-size:32px;letter-spacing:.04em;margin-bottom:4px}
+.modal-sub{font-size:13px;color:var(--muted);margin-bottom:24px}
+.ci-item{display:flex;align-items:center;justify-content:space-between;padding:14px 16px;background:var(--s2);border:1px solid var(--b1);border-radius:var(--r-sm);margin-bottom:10px}
+.ci-q{font-size:13.5px;color:var(--txt);flex:1}
+.ci-toggle{display:flex;gap:6px}
+.ci-btn{padding:6px 14px;border:1px solid var(--b2);border-radius:6px;background:transparent;color:var(--muted);font-family:'JetBrains Mono',monospace;font-size:10px;cursor:pointer;transition:all .15s;letter-spacing:.06em}
+.ci-btn.yes.on{background:rgba(125,255,0,0.1);border-color:var(--acc);color:var(--acc)}
+.ci-btn.no.on{background:rgba(255,62,62,0.1);border-color:var(--red);color:var(--red)}
+.modal-warn{background:rgba(255,62,62,0.06);border:1px solid rgba(255,62,62,0.2);border-radius:var(--r-sm);padding:12px 16px;font-size:13px;color:#d46060;margin:16px 0;display:none}
+.modal-warn.show{display:block}
+.modal-field{margin-bottom:16px}
+.modal-label{font-family:'JetBrains Mono',monospace;font-size:9px;color:var(--muted);text-transform:uppercase;letter-spacing:.12em;margin-bottom:8px;display:block}
+.modal-input{width:100%;background:var(--s2);border:1px solid var(--b2);border-radius:var(--r-sm);padding:12px 14px;color:var(--txt);font-family:'Inter',sans-serif;font-size:14px;outline:none;transition:border .2s;resize:vertical}
+.modal-input:focus{border-color:var(--acc)}
+.result-btns{display:flex;gap:8px;margin-bottom:4px}
+.result-btn{flex:1;padding:10px;border:1px solid var(--b2);border-radius:var(--r-sm);background:transparent;color:var(--muted);font-family:'JetBrains Mono',monospace;font-size:10px;cursor:pointer;transition:all .15s;letter-spacing:.06em;text-align:center}
+.result-btn.win.on{border-color:var(--acc);color:var(--acc);background:rgba(125,255,0,0.08)}
+.result-btn.loss.on{border-color:var(--red);color:var(--red);background:rgba(255,62,62,0.06)}
+.result-btn.be.on{border-color:var(--gold);color:var(--gold);background:rgba(240,192,64,0.06)}
+.emoji-row{display:flex;gap:8px;justify-content:space-between}
+.emoji-btn{flex:1;padding:10px 6px;border:1px solid var(--b2);border-radius:var(--r-sm);background:transparent;font-size:20px;cursor:pointer;text-align:center;transition:all .15s}
+.emoji-btn.on{border-color:var(--acc);background:rgba(125,255,0,0.08)}
+.conf-stars{display:flex;gap:6px;margin-top:8px}
+.star-btn{font-size:24px;cursor:pointer;color:var(--b3);transition:color .15s;background:none;border:none;padding:0}
+.star-btn.on{color:var(--gold)}
+.modal-submit{width:100%;margin-top:20px;background:var(--acc);border:none;border-radius:var(--r-md);padding:14px;font-family:'Bebas Neue',sans-serif;font-size:20px;letter-spacing:.06em;color:#000;cursor:pointer;transition:opacity .2s}
+.modal-submit:hover{opacity:.88}
+.gloss-search{width:100%;background:var(--s2);border:1px solid var(--b2);border-radius:var(--r-sm);padding:12px 14px;color:var(--txt);font-family:'Inter',sans-serif;font-size:14px;outline:none;margin-bottom:16px;transition:border .2s}
+.gloss-search:focus{border-color:var(--acc)}
+.gloss-item{padding:12px 14px;border-bottom:1px solid var(--b1)}
+.gloss-item:last-child{border-bottom:none}
+.gloss-term{font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--acc);letter-spacing:.06em;margin-bottom:4px}
+.gloss-def{font-size:13px;color:#9ab8a0;line-height:1.6}
+.entry-cl-item{display:flex;align-items:flex-start;gap:12px;padding:12px 14px;background:var(--s2);border-radius:var(--r-sm);margin-bottom:8px;cursor:pointer;border:1px solid transparent;transition:all .15s}
+.entry-cl-item:hover{border-color:var(--b2)}
+.entry-cl-item.checked{border-color:rgba(125,255,0,0.3);background:rgba(125,255,0,0.04)}
+.ecl-box{width:20px;height:20px;border:1.5px solid var(--b3);border-radius:4px;flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;color:transparent;transition:all .15s;margin-top:1px}
+.entry-cl-item.checked .ecl-box{background:var(--acc);border-color:var(--acc);color:#000}
+.ecl-text{font-size:13.5px;color:#a8c8b0;line-height:1.5}
+.exec-btn{width:100%;margin-top:16px;padding:16px;border:none;border-radius:var(--r-md);font-family:'Bebas Neue',sans-serif;font-size:22px;letter-spacing:.06em;cursor:pointer;transition:all .2s}
+.exec-btn.ready{background:var(--acc);color:#000}
+.exec-btn.not-ready{background:var(--b2);color:var(--muted);cursor:not-allowed}
+
+/* ── FLOATING BAR ── */
+.float-bar{position:fixed;bottom:28px;right:28px;display:flex;flex-direction:column;gap:10px;z-index:500}
+.fb-btn{width:52px;height:52px;border-radius:50%;background:var(--s2);border:1px solid var(--b2);color:var(--txt);font-size:22px;cursor:pointer;transition:all .2s;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 16px rgba(0,0,0,.4);position:relative}
+.fb-btn:hover{background:var(--acc);border-color:var(--acc);color:#000;transform:scale(1.08)}
+.fb-btn::after{content:attr(data-tip);position:absolute;right:62px;top:50%;transform:translateY(-50%);background:var(--s1);border:1px solid var(--b2);border-radius:6px;padding:5px 12px;font-family:'JetBrains Mono',monospace;font-size:10px;color:var(--txt);white-space:nowrap;opacity:0;pointer-events:none;transition:opacity .15s;letter-spacing:.04em}
+.fb-btn:hover::after{opacity:1}
+
+/* ── TOAST ── */
+.toast-container{position:fixed;bottom:28px;left:28px;z-index:9999;display:flex;flex-direction:column;gap:8px;pointer-events:none}
+.toast{background:var(--s1);border:1px solid var(--b2);border-radius:var(--r-md);padding:12px 18px;font-size:13px;color:var(--txt);box-shadow:0 4px 20px rgba(0,0,0,.5);animation:toastIn .3s ease;display:flex;align-items:center;gap:10px;max-width:300px}
+.toast.xp{border-color:rgba(125,255,0,0.4)}
+.toast.ach{border-color:rgba(240,192,64,0.4)}
+@keyframes toastIn{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+
+/* ── SCENARIO CARDS ── */
+.scenario-card{background:var(--s2);border:1px solid var(--b2);border-radius:var(--r-lg);padding:24px;margin:16px 0}
+.sc-tag{font-family:'JetBrains Mono',monospace;font-size:9px;color:var(--gold);text-transform:uppercase;letter-spacing:.14em;margin-bottom:10px;border:1px solid rgba(240,192,64,0.3);display:inline-block;padding:3px 10px;border-radius:100px}
+.sc-situation{font-size:13.5px;color:#9ab8a0;line-height:1.75;margin-bottom:16px}
+.sc-question{font-size:15px;font-weight:700;color:var(--txt);margin-bottom:14px}
+.sc-opts{display:flex;flex-direction:column;gap:8px}
+.sc-btn{background:var(--s3);border:1px solid var(--b2);border-radius:var(--r-sm);padding:12px 16px;color:#8ea8a0;font-size:13px;font-family:'Inter',sans-serif;cursor:pointer;text-align:left;transition:all .15s;line-height:1.4}
+.sc-btn:hover{border-color:var(--b3);color:var(--txt)}
+.sc-btn:disabled{cursor:default}
+.sc-btn.correct{border-color:var(--acc)!important;background:rgba(125,255,0,0.08)!important;color:var(--acc)!important}
+.sc-btn.wrong{border-color:var(--red)!important;background:rgba(255,62,62,0.06)!important;color:var(--red)!important}
+.sc-feedback{margin-top:12px;padding:12px 16px;border-radius:var(--r-sm);font-size:13px;line-height:1.6;display:none}
+.sc-feedback.show{display:block}
+.sc-feedback.ok{background:rgba(125,255,0,0.06);border:1px solid rgba(125,255,0,0.2);color:#aee870}
+.sc-feedback.bad{background:rgba(255,62,62,0.06);border:1px solid rgba(255,62,62,0.2);color:#d46060}
+
+/* ── TRADE EXAMPLES ── */
+.trade-ex{background:var(--s2);border:1px solid var(--b1);border-radius:var(--r-lg);padding:24px;margin-bottom:14px}
+.te-header{display:flex;align-items:center;gap:12px;margin-bottom:16px}
+.te-badge{font-family:'JetBrains Mono',monospace;font-size:9px;padding:3px 10px;border-radius:100px;letter-spacing:.1em;text-transform:uppercase}
+.te-badge.win{background:rgba(125,255,0,0.1);color:var(--acc);border:1px solid rgba(125,255,0,0.3)}
+.te-badge.loss{background:rgba(255,62,62,0.08);color:var(--red);border:1px solid rgba(255,62,62,0.25)}
+.te-title{font-family:'Bebas Neue',sans-serif;font-size:20px;letter-spacing:.04em}
+.te-row{display:flex;gap:8px;margin-bottom:8px;font-size:13px}
+.te-key{color:var(--muted);min-width:80px;flex-shrink:0}
+.te-val{color:var(--txt);line-height:1.5}
+
+/* ── MISTAKE DB ── */
+.mistake-db{display:flex;flex-direction:column;gap:10px;margin-bottom:32px}
+.mistake-card{background:var(--s2);border:1px solid var(--b1);border-radius:var(--r-md);overflow:hidden}
+.mistake-head{display:flex;align-items:center;gap:12px;padding:16px 18px;cursor:pointer;transition:background .15s}
+.mistake-head:hover{background:var(--s3)}
+.mistake-icon{font-size:20px;flex-shrink:0}
+.mistake-name{font-size:14px;font-weight:600;color:var(--txt);flex:1}
+.mistake-arr{color:var(--muted);font-size:14px;transition:transform .2s}
+.mistake-card.open .mistake-arr{transform:rotate(180deg)}
+.mistake-body{display:none;padding:0 18px 16px;font-size:13.5px;color:#8ea8a0;line-height:1.7;border-top:1px solid var(--b1)}
+.mistake-card.open .mistake-body{display:block}
+.mistake-fix{background:rgba(125,255,0,0.05);border-left:2px solid var(--acc);padding:10px 14px;margin-top:10px;border-radius:0 var(--r-sm) var(--r-sm) 0;font-size:13px;color:#aee870}
+
+/* ── JOURNAL PROMPTS ── */
+.journal-prompt-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:24px}
+.jp-card{background:var(--s2);border:1px solid var(--b1);border-radius:var(--r-md);padding:18px;cursor:pointer;transition:all .2s}
+.jp-card:hover{border-color:var(--acc);transform:translateY(-2px)}
+.jp-icon{font-size:22px;margin-bottom:8px;display:block}
+.jp-title{font-size:13px;font-weight:700;color:var(--txt);margin-bottom:4px}
+.jp-q{font-size:12px;color:var(--muted);line-height:1.5}
+
+/* ── NAV ENHANCEMENTS ── */
+.nb-done::after{content:'✓';position:absolute;top:4px;right:4px;font-size:8px;color:var(--acc)}
+.nb{position:relative}
+.nav-progress{padding:8px 20px;font-family:'JetBrains Mono',monospace;font-size:10px;color:var(--muted);letter-spacing:.08em;display:flex;align-items:center;gap:8px;white-space:nowrap;border-right:1px solid var(--b1)}
+#nav-pct{color:var(--acc);font-weight:700}
+
+/* ── MOBILE IMPROVEMENTS ── */
+@media(max-width:720px){
+  .dash-inner{padding:32px 20px 24px}
+  .dash-stats{grid-template-columns:1fr 1fr}
+  .mod-grid{grid-template-columns:1fr 1fr}
+  .ach-grid{grid-template-columns:1fr 1fr}
+  .q-opts{grid-template-columns:1fr}
+  .float-bar{bottom:16px;right:16px}
+  .modal-box{padding:24px 20px}
+  .journal-prompt-grid{grid-template-columns:1fr}
+  .overall-bar-wrap{flex-wrap:wrap}
+  .level-row{gap:10px}
+}
+@media(max-width:480px){
+  .dash-stats{grid-template-columns:1fr 1fr}
+  .mod-grid{grid-template-columns:1fr}
+}
+
 </style>
 </head>
 <body>
+
+<!-- ── TOAST ── -->
+<div class="toast-container" id="toast-container"></div>
+
+<!-- ── FLOATING ACTION BAR ── -->
+<div class="float-bar">
+  <button class="fb-btn" data-tip="Trade Journal" onclick="openModal('journal-modal')">📓</button>
+  <button class="fb-btn" data-tip="Daily Check-In" onclick="openModal('checkin-modal')">📋</button>
+  <button class="fb-btn" data-tip="Entry Checklist" onclick="openModal('entry-modal')">✅</button>
+  <button class="fb-btn" data-tip="Glossary" onclick="openModal('glossary-modal')">📖</button>
+</div>
+
+<!-- ── MODAL: DAILY CHECK-IN ── -->
+<div class="modal-overlay" id="checkin-modal">
+<div class="modal-box">
+  <button class="modal-close" onclick="closeModal('checkin-modal')">✕</button>
+  <div class="modal-title">DAILY CHECK-IN</div>
+  <div class="modal-sub" id="checkin-date">Before you trade, be honest with yourself.</div>
+  <div id="checkin-items">
+    <div class="ci-item"><span class="ci-q">I slept at least 6 hours last night</span><div class="ci-toggle"><button class="ci-btn yes" onclick="ciToggle(this,'yes')">YES</button><button class="ci-btn no" onclick="ciToggle(this,'no')">NO</button></div></div>
+    <div class="ci-item"><span class="ci-q">I've checked ForexFactory for red events today</span><div class="ci-toggle"><button class="ci-btn yes" onclick="ciToggle(this,'yes')">YES</button><button class="ci-btn no" onclick="ciToggle(this,'no')">NO</button></div></div>
+    <div class="ci-item"><span class="ci-q">I am not feeling emotional, angry, or desperate</span><div class="ci-toggle"><button class="ci-btn yes" onclick="ciToggle(this,'yes')">YES</button><button class="ci-btn no" onclick="ciToggle(this,'no')">NO</button></div></div>
+    <div class="ci-item"><span class="ci-q">I have reviewed my trading rules this morning</span><div class="ci-toggle"><button class="ci-btn yes" onclick="ciToggle(this,'yes')">YES</button><button class="ci-btn no" onclick="ciToggle(this,'no')">NO</button></div></div>
+    <div class="ci-item"><span class="ci-q">I am only risking capital I can afford to lose</span><div class="ci-toggle"><button class="ci-btn yes" onclick="ciToggle(this,'yes')">YES</button><button class="ci-btn no" onclick="ciToggle(this,'no')">NO</button></div></div>
+    <div class="ci-item"><span class="ci-q">I have a clear directional bias written down</span><div class="ci-toggle"><button class="ci-btn yes" onclick="ciToggle(this,'yes')">YES</button><button class="ci-btn no" onclick="ciToggle(this,'no')">NO</button></div></div>
+  </div>
+  <div class="modal-warn" id="ci-warn">⚠️ One or more answers suggest you should consider paper trading today. Emotional clarity is your edge.</div>
+  <button class="modal-submit" onclick="submitCheckin()">START TRADING SESSION — EARN +10 XP</button>
+</div>
+</div>
+
+<!-- ── MODAL: TRADE JOURNAL ── -->
+<div class="modal-overlay" id="journal-modal">
+<div class="modal-box">
+  <button class="modal-close" onclick="closeModal('journal-modal')">✕</button>
+  <div class="modal-title">TRADE JOURNAL</div>
+  <div class="modal-sub">Document every trade. This is where improvement lives.</div>
+  <div class="modal-field"><label class="modal-label">Setup Description</label><textarea class="modal-input" id="j-setup" rows="2" placeholder="e.g. PDL swept at 9:38 AM, bullish iFVG formed, 1-min BOS upward..."></textarea></div>
+  <div class="modal-field"><label class="modal-label">Result</label><div class="result-btns"><button class="result-btn win" onclick="setResult(this,'win')">WIN</button><button class="result-btn loss" onclick="setResult(this,'loss')">LOSS</button><button class="result-btn be" onclick="setResult(this,'be')">BREAKEVEN</button></div></div>
+  <div class="modal-field"><label class="modal-label">All 7 checklist items confirmed?</label><div class="ci-toggle" style="gap:8px"><button class="ci-btn yes" onclick="ciToggle(this,'yes')">YES</button><button class="ci-btn no" onclick="ciToggle(this,'no')">NO</button></div></div>
+  <div class="modal-field"><label class="modal-label">Did I follow my rules exactly?</label><div class="ci-toggle" style="gap:8px"><button class="ci-btn yes" onclick="ciToggle(this,'yes')">YES</button><button class="ci-btn no" onclick="ciToggle(this,'no')">NO</button></div></div>
+  <div class="modal-field"><label class="modal-label">What went right?</label><textarea class="modal-input" id="j-right" rows="2" placeholder="What you executed well..."></textarea></div>
+  <div class="modal-field"><label class="modal-label">What to do differently next time?</label><textarea class="modal-input" id="j-wrong" rows="2" placeholder="What you'll improve..."></textarea></div>
+  <div class="modal-field"><label class="modal-label">Emotional state during trade</label><div class="emoji-row"><button class="emoji-btn" onclick="setEmoji(this)">😰</button><button class="emoji-btn" onclick="setEmoji(this)">😟</button><button class="emoji-btn" onclick="setEmoji(this)">😐</button><button class="emoji-btn" onclick="setEmoji(this)">🙂</button><button class="emoji-btn" onclick="setEmoji(this)">😊</button></div></div>
+  <div class="modal-field"><label class="modal-label">Confidence before entry (1–5 stars)</label><div class="conf-stars" id="j-stars"><button class="star-btn" onclick="setStar(1)">★</button><button class="star-btn" onclick="setStar(2)">★</button><button class="star-btn" onclick="setStar(3)">★</button><button class="star-btn" onclick="setStar(4)">★</button><button class="star-btn" onclick="setStar(5)">★</button></div></div>
+  <button class="modal-submit" onclick="submitJournal()">SAVE ENTRY — EARN +20 XP</button>
+</div>
+</div>
+
+<!-- ── MODAL: ENTRY CHECKLIST ── -->
+<div class="modal-overlay" id="entry-modal">
+<div class="modal-box">
+  <button class="modal-close" onclick="closeModal('entry-modal')">✕</button>
+  <div class="modal-title">PRE-TRADE CHECKLIST</div>
+  <div class="modal-sub">All 7 must be checked before pressing the button.</div>
+  <div id="entry-cl-items">
+    <div class="entry-cl-item" onclick="toggleEcl(this)"><div class="ecl-box">✓</div><div class="ecl-text">⏰ <strong>Time:</strong> Between 9:30 AM and 11:00 AM EST</div></div>
+    <div class="entry-cl-item" onclick="toggleEcl(this)"><div class="ecl-box">✓</div><div class="ecl-text">📊 <strong>HTF Bias:</strong> Clear HH/HL or LH/LL on 15-minute chart</div></div>
+    <div class="entry-cl-item" onclick="toggleEcl(this)"><div class="ecl-box">✓</div><div class="ecl-text">💧 <strong>Liquidity Swept:</strong> Key high or low taken out — visible wick</div></div>
+    <div class="entry-cl-item" onclick="toggleEcl(this)"><div class="ecl-box">✓</div><div class="ecl-text">⚡ <strong>iFVG Present:</strong> Marked with rectangle on chart</div></div>
+    <div class="entry-cl-item" onclick="toggleEcl(this)"><div class="ecl-box">✓</div><div class="ecl-text">🌊 <strong>Order Flow:</strong> 1-min BOS in trade direction inside iFVG</div></div>
+    <div class="entry-cl-item" onclick="toggleEcl(this)"><div class="ecl-box">✓</div><div class="ecl-text">📏 <strong>Risk:Reward:</strong> At least 1:1 to next liquidity target</div></div>
+    <div class="entry-cl-item" onclick="toggleEcl(this)"><div class="ecl-box">✓</div><div class="ecl-text">📅 <strong>No News:</strong> No high-impact events within 15 minutes</div></div>
+  </div>
+  <div class="modal-field" style="margin-top:16px"><label class="modal-label">My Confidence in This Setup</label>
+  <div class="conf-stars" id="entry-stars"><button class="star-btn" onclick="setEntryConf(1)">★</button><button class="star-btn" onclick="setEntryConf(2)">★</button><button class="star-btn" onclick="setEntryConf(3)">★</button><button class="star-btn" onclick="setEntryConf(4)">★</button><button class="star-btn" onclick="setEntryConf(5)">★</button></div>
+  <div style="font-size:11px;color:var(--muted);margin-top:6px;font-family:'JetBrains Mono',monospace">Only trade at 4+ stars. Below that — observe only.</div></div>
+  <button class="exec-btn not-ready" id="exec-btn" onclick="resetEcl()">EXECUTE TRADE</button>
+</div>
+</div>
+
+<!-- ── MODAL: GLOSSARY ── -->
+<div class="modal-overlay" id="glossary-modal">
+<div class="modal-box">
+  <button class="modal-close" onclick="closeModal('glossary-modal')">✕</button>
+  <div class="modal-title">TRADING GLOSSARY</div>
+  <div class="modal-sub">Hover over highlighted terms in the course to see definitions.</div>
+  <input class="gloss-search" id="gloss-search" placeholder="Search terms..." oninput="filterGlossary(this.value)">
+  <div id="gloss-list">
+    <div class="gloss-item"><div class="gloss-term">FVG — Fair Value Gap</div><div class="gloss-def">A 3-candle imbalance where price moved so fast it left untested prices. Markets tend to return to fill these zones.</div></div>
+    <div class="gloss-item"><div class="gloss-term">iFVG — Inverse Fair Value Gap</div><div class="gloss-def">When price returns to a FVG and bounces instead of passing through — the zone flips its role. This flip is your entry signal.</div></div>
+    <div class="gloss-item"><div class="gloss-term">BSL — Buy-Side Liquidity</div><div class="gloss-def">Stop losses of short sellers, sitting above swing highs and equal highs. Institutions sweep these to fill their sell orders.</div></div>
+    <div class="gloss-item"><div class="gloss-term">SSL — Sell-Side Liquidity</div><div class="gloss-def">Stop losses of long traders, sitting below swing lows and equal lows. Institutions sweep these to fill their buy orders.</div></div>
+    <div class="gloss-item"><div class="gloss-term">PDH / PDL</div><div class="gloss-def">Previous Day High / Previous Day Low. Primary liquidity targets to mark every morning before 9:30 AM.</div></div>
+    <div class="gloss-item"><div class="gloss-term">BOS — Break of Structure</div><div class="gloss-def">Price breaks a swing high (uptrend) or swing low (downtrend), confirming the trend is continuing.</div></div>
+    <div class="gloss-item"><div class="gloss-term">CHoCH — Change of Character</div><div class="gloss-def">Price breaks against the current trend direction — an early warning sign that a reversal may be forming.</div></div>
+    <div class="gloss-item"><div class="gloss-term">HTF — Higher Time Frame</div><div class="gloss-def">Typically the 15-minute chart. Used to establish directional bias. Never trade against the HTF bias.</div></div>
+    <div class="gloss-item"><div class="gloss-term">HH/HL — Higher High / Higher Low</div><div class="gloss-def">The pattern that defines an uptrend. Each peak and valley is above the last. Bias = LONG.</div></div>
+    <div class="gloss-item"><div class="gloss-term">LH/LL — Lower High / Lower Low</div><div class="gloss-def">The pattern that defines a downtrend. Each peak and valley is below the last. Bias = SHORT.</div></div>
+    <div class="gloss-item"><div class="gloss-term">NQ / MNQ</div><div class="gloss-def">E-mini Nasdaq-100 Futures ($20/pt) and Micro E-mini Nasdaq ($2/pt). Always start on MNQ.</div></div>
+    <div class="gloss-item"><div class="gloss-term">Killzone</div><div class="gloss-def">The NY Open Killzone: 9:30–11:00 AM EST. Highest volume, sharpest moves. This is the only window we trade.</div></div>
+    <div class="gloss-item"><div class="gloss-term">Trailing Drawdown</div><div class="gloss-def">A drawdown limit that follows your highest profit. If you make $2,000 then lose it back, you've consumed $2,000 of allowable drawdown.</div></div>
+    <div class="gloss-item"><div class="gloss-term">NFP / CPI / FOMC</div><div class="gloss-def">High-impact economic events. Non-Farm Payrolls, Consumer Price Index, Federal Reserve meetings. Do not trade on these days.</div></div>
+    <div class="gloss-item"><div class="gloss-term">1R</div><div class="gloss-def">Your risk amount on a trade. A 1:1 trade means profit equals risk. A 2:1 trade means profit is 2× risk.</div></div>
+  </div>
+</div>
+</div>
 
 <div class="bg-grid"></div>
 <div class="bg-radial"></div>
@@ -267,7 +592,9 @@ body{background:var(--bg);color:var(--txt);font-family:'Inter',sans-serif;font-s
 
 <!-- ══ NAV ══ -->
 <nav class="nav">
-  <button class="nb on" onclick="show(0)"><span class="dot"></span>01 · Mental</button>
+  <div class="nav-progress">PROGRESS <span id="nav-pct">0%</span></div>
+  <button class="nb on" onclick="showDash()" id="nb-dash">🏠 Home</button>
+  <button class="nb" onclick="show(0)" id="nb-0"><span class="dot"></span>01 · Mental</button>
   <button class="nb" onclick="show(1)"><span class="dot"></span>02 · Markets</button>
   <button class="nb" onclick="show(2)"><span class="dot"></span>03 · Liquidity</button>
   <button class="nb" onclick="show(3)"><span class="dot"></span>04 · FVG &amp; iFVG</button>
@@ -277,6 +604,81 @@ body{background:var(--bg);color:var(--txt);font-family:'Inter',sans-serif;font-s
   <button class="nb" onclick="show(7)"><span class="dot"></span>08 · Prop Firms</button>
   <button class="nb" onclick="show(8)"><span class="dot"></span>09 · Playbook</button>
 </nav>
+
+<!-- ══ DASHBOARD ══ -->
+<section class="sec on" id="s-dash">
+<div class="dash-inner">
+  <div class="level-row">
+    <div class="level-badge">
+      <div class="level-num" id="d-level">1</div>
+      <div class="level-title-txt" id="d-level-title">Rookie Trader</div>
+    </div>
+    <div class="xp-wrap">
+      <div class="xp-label-row"><span>XP PROGRESS</span><span id="d-xp-label">0 / 150 XP</span></div>
+      <div class="xp-track"><div class="xp-fill" id="d-xp-bar" style="width:0%"></div></div>
+    </div>
+  </div>
+
+  <div class="dash-stats">
+    <div class="dstat"><div class="dstat-val" style="color:var(--acc)" id="d-xp">0</div><div class="dstat-lbl">Total XP</div></div>
+    <div class="dstat"><div class="dstat-val" style="color:var(--gold)" id="d-streak">0</div><div class="dstat-lbl">Day Streak 🔥</div></div>
+    <div class="dstat"><div class="dstat-val" style="color:var(--grn)" id="d-done">0/9</div><div class="dstat-lbl">Modules Done</div></div>
+    <div class="dstat"><div class="dstat-val" style="color:var(--pur)" id="d-quizzes">0/9</div><div class="dstat-lbl">Quizzes Passed</div></div>
+  </div>
+
+  <div class="overall-bar-wrap">
+    <span class="ob-label">COURSE PROGRESS</span>
+    <div class="ob-track"><div class="ob-fill" id="d-overall-bar" style="width:0%"></div></div>
+    <span class="ob-pct" id="d-overall-pct">0%</span>
+  </div>
+
+  <div class="next-action-card" id="next-action-card" onclick="goNextModule()">
+    <div class="na-icon">🎯</div>
+    <div>
+      <div class="na-label">Next Recommended Action</div>
+      <div class="na-title" id="na-title">Start with Module 01 — The Mental Game</div>
+      <div class="na-desc" id="na-desc">Master your psychology before touching a chart.</div>
+    </div>
+    <div class="na-arrow">→</div>
+  </div>
+
+  <div class="checkin-banner" onclick="openModal('checkin-modal')">
+    <div class="cb-icon">📋</div>
+    <div><div class="cb-title">Daily Discipline Check-In</div><div class="cb-sub">Start every trading session with an honest mental inventory</div></div>
+    <div class="cb-cta">START CHECK-IN</div>
+  </div>
+
+  <div class="sh"><div class="sh-crumb">Your Progress</div><div class="sh-title">MODULE <span class="g">OVERVIEW</span></div></div>
+  <div class="mod-grid" id="mod-grid">
+    <div class="mod-card" onclick="show(0)" id="mc-0"><div class="mc-top"><span class="mc-num">MODULE 01</span><span class="mc-badge pending" id="mcb-0">Not Started</span></div><span class="mc-icon">🧠</span><div class="mc-name">The Mental Game</div><div class="mc-desc">Psychology, discipline, process over results</div><div class="mc-pbar-wrap"><div class="mc-pbar" id="mcp-0" style="width:0%"></div></div><div class="mc-topics">3 concepts · quiz included</div></div>
+    <div class="mod-card" onclick="show(1)" id="mc-1"><div class="mc-top"><span class="mc-num">MODULE 02</span><span class="mc-badge pending" id="mcb-1">Not Started</span></div><span class="mc-icon">📈</span><div class="mc-name">Markets From Zero</div><div class="mc-desc">Candlesticks, structure, sessions &amp; killzones</div><div class="mc-pbar-wrap"><div class="mc-pbar" id="mcp-1" style="width:0%"></div></div><div class="mc-topics">4 concepts · quiz included</div></div>
+    <div class="mod-card" onclick="show(2)" id="mc-2"><div class="mc-top"><span class="mc-num">MODULE 03</span><span class="mc-badge pending" id="mcb-2">Not Started</span></div><span class="mc-icon">💧</span><div class="mc-name">Liquidity</div><div class="mc-desc">Where orders live, how sweeps work</div><div class="mc-pbar-wrap"><div class="mc-pbar" id="mcp-2" style="width:0%"></div></div><div class="mc-topics">2 concepts · quiz included</div></div>
+    <div class="mod-card" onclick="show(3)" id="mc-3"><div class="mc-top"><span class="mc-num">MODULE 04</span><span class="mc-badge pending" id="mcb-3">Not Started</span></div><span class="mc-icon">📊</span><div class="mc-name">FVG &amp; iFVG</div><div class="mc-desc">Fair value gaps and the inverse entry</div><div class="mc-pbar-wrap"><div class="mc-pbar" id="mcp-3" style="width:0%"></div></div><div class="mc-topics">2 concepts · quiz included</div></div>
+    <div class="mod-card" onclick="show(4)" id="mc-4"><div class="mc-top"><span class="mc-num">MODULE 05</span><span class="mc-badge pending" id="mcb-4">Not Started</span></div><span class="mc-icon">🌊</span><div class="mc-name">Order Flow</div><div class="mc-desc">Reading momentum and the 3-TF system</div><div class="mc-pbar-wrap"><div class="mc-pbar" id="mcp-4" style="width:0%"></div></div><div class="mc-topics">2 concepts · quiz included</div></div>
+    <div class="mod-card" onclick="show(5)" id="mc-5"><div class="mc-top"><span class="mc-num">MODULE 06</span><span class="mc-badge pending" id="mcb-5">Not Started</span></div><span class="mc-icon">✅</span><div class="mc-name">The Full Strategy</div><div class="mc-desc">The complete 7-step model + scenarios</div><div class="mc-pbar-wrap"><div class="mc-pbar" id="mcp-5" style="width:0%"></div></div><div class="mc-topics">4 concepts · quiz + scenarios</div></div>
+    <div class="mod-card" onclick="show(6)" id="mc-6"><div class="mc-top"><span class="mc-num">MODULE 07</span><span class="mc-badge pending" id="mcb-6">Not Started</span></div><span class="mc-icon">🔢</span><div class="mc-name">Risk &amp; Sizing</div><div class="mc-desc">Position sizing, drawdown, the 1% rule</div><div class="mc-pbar-wrap"><div class="mc-pbar" id="mcp-6" style="width:0%"></div></div><div class="mc-topics">2 concepts · quiz + calculator</div></div>
+    <div class="mod-card" onclick="show(7)" id="mc-7"><div class="mc-top"><span class="mc-num">MODULE 08</span><span class="mc-badge pending" id="mcb-7">Not Started</span></div><span class="mc-icon">🏢</span><div class="mc-name">Prop Firms</div><div class="mc-desc">How to pass an evaluation and get funded</div><div class="mc-pbar-wrap"><div class="mc-pbar" id="mcp-7" style="width:0%"></div></div><div class="mc-topics">2 concepts · quiz included</div></div>
+    <div class="mod-card" onclick="show(8)" id="mc-8"><div class="mc-top"><span class="mc-num">MODULE 09</span><span class="mc-badge pending" id="mcb-8">Not Started</span></div><span class="mc-icon">📅</span><div class="mc-name">The Playbook</div><div class="mc-desc">Daily routine, checklists, journal prompts</div><div class="mc-pbar-wrap"><div class="mc-pbar" id="mcp-8" style="width:0%"></div></div><div class="mc-topics">4 sections · mistakes DB</div></div>
+  </div>
+
+  <div class="sh"><div class="sh-crumb">Rewards</div><div class="sh-title">ACHIEVEMENTS</div></div>
+  <div class="ach-grid" id="ach-grid">
+    <div class="ach-badge" id="ach-first-step"><span class="ach-icon">🥇</span><div class="ach-name">First Step</div><div class="ach-desc">Complete any module</div></div>
+    <div class="ach-badge" id="ach-mindset"><span class="ach-icon">🧠</span><div class="ach-name">Mindset Master</div><div class="ach-desc">Complete Module 01</div></div>
+    <div class="ach-badge" id="ach-chart"><span class="ach-icon">📈</span><div class="ach-name">Chart Reader</div><div class="ach-desc">Complete Module 02</div></div>
+    <div class="ach-badge" id="ach-hunter"><span class="ach-icon">💧</span><div class="ach-name">Liquidity Hunter</div><div class="ach-desc">Complete Module 03</div></div>
+    <div class="ach-badge" id="ach-gap"><span class="ach-icon">📊</span><div class="ach-name">Gap Trader</div><div class="ach-desc">Complete Module 04</div></div>
+    <div class="ach-badge" id="ach-flow"><span class="ach-icon">🌊</span><div class="ach-name">Flow State</div><div class="ach-desc">Complete Module 05</div></div>
+    <div class="ach-badge" id="ach-model"><span class="ach-icon">✅</span><div class="ach-name">The Model</div><div class="ach-desc">Complete Module 06</div></div>
+    <div class="ach-badge" id="ach-risk"><span class="ach-icon">🛡️</span><div class="ach-name">Risk Pro</div><div class="ach-desc">Complete Module 07</div></div>
+    <div class="ach-badge" id="ach-funded"><span class="ach-icon">🏢</span><div class="ach-name">Funded Ready</div><div class="ach-desc">Complete Module 08</div></div>
+    <div class="ach-badge" id="ach-full"><span class="ach-icon">🏆</span><div class="ach-name">Full Circle</div><div class="ach-desc">Complete all 9 modules</div></div>
+    <div class="ach-badge" id="ach-quiz"><span class="ach-icon">📝</span><div class="ach-name">Quiz King</div><div class="ach-desc">Pass all 9 quizzes</div></div>
+    <div class="ach-badge" id="ach-journal"><span class="ach-icon">📓</span><div class="ach-name">Journaler</div><div class="ach-desc">Log 5 journal entries</div></div>
+    <div class="ach-badge" id="ach-streak"><span class="ach-icon">🔥</span><div class="ach-name">7-Day Streak</div><div class="ach-desc">Login 7 days in a row</div></div>
+  </div>
+</div>
+</section>
 
 <!-- ══════════════════════════════════════════════════
   01 · MENTAL GAME
@@ -417,6 +819,13 @@ body{background:var(--bg);color:var(--txt);font-family:'Inter',sans-serif;font-s
 
     <div class="callout"><strong>Required reading:</strong> "Trading in the Zone" by Mark Douglas. Read it before you go live on a prop firm account. Then read it again after your first month funded. This book does more for your trading than any strategy ever will.</div>
   </div>
+
+  <div class="module-complete-wrap">
+    <div class="mcw-title">MODULE 01 COMPLETE?</div>
+    <div class="mcw-sub">Mark this module done to earn 100 XP and unlock your quiz.</div>
+    <button class="complete-btn" id="cb-0" onclick="markComplete(0)">✓ Mark Complete — Earn 100 XP</button>
+  </div>
+  <div class="quiz-zone" id="quiz-0"></div>
 </section>
 
 <!-- ══════════════════════════════════════════════════
@@ -550,6 +959,13 @@ body{background:var(--bg);color:var(--txt);font-family:'Inter',sans-serif;font-s
     </table>
     <div class="callout red"><strong>News rule — non-negotiable:</strong> Check ForexFactory every morning before opening charts. NFP, CPI, FOMC, Fed speeches = no trading that day. These events can move NQ 100+ points in seconds and spike right through any stop loss.</div>
   </div>
+
+  <div class="module-complete-wrap">
+    <div class="mcw-title">MODULE 02 COMPLETE?</div>
+    <div class="mcw-sub">Mark this module done to earn 100 XP and unlock your quiz.</div>
+    <button class="complete-btn" id="cb-1" onclick="markComplete(1)">✓ Mark Complete — Earn 100 XP</button>
+  </div>
+  <div class="quiz-zone" id="quiz-1"></div>
 </section>
 
 <!-- ══════════════════════════════════════════════════
@@ -622,6 +1038,13 @@ body{background:var(--bg);color:var(--txt);font-family:'Inter',sans-serif;font-s
       <div class="quote-attr">— Movin Trades Core Principle</div>
     </div>
   </div>
+
+  <div class="module-complete-wrap">
+    <div class="mcw-title">MODULE 03 COMPLETE?</div>
+    <div class="mcw-sub">Mark this module done to earn 100 XP and unlock your quiz.</div>
+    <button class="complete-btn" id="cb-2" onclick="markComplete(2)">✓ Mark Complete — Earn 100 XP</button>
+  </div>
+  <div class="quiz-zone" id="quiz-2"></div>
 </section>
 
 <!-- ══════════════════════════════════════════════════
@@ -692,6 +1115,13 @@ body{background:var(--bg);color:var(--txt);font-family:'Inter',sans-serif;font-s
     </div>
     <div class="callout red"><strong>Invalid setup signals:</strong> Price closes a full candle THROUGH the iFVG without bouncing | 15m HTF bias opposes the trade | Time is after 11:00 AM | Major news within 15 minutes | iFVG was previously tested and failed to hold</div>
   </div>
+
+  <div class="module-complete-wrap">
+    <div class="mcw-title">MODULE 04 COMPLETE?</div>
+    <div class="mcw-sub">Mark this module done to earn 100 XP and unlock your quiz.</div>
+    <button class="complete-btn" id="cb-3" onclick="markComplete(3)">✓ Mark Complete — Earn 100 XP</button>
+  </div>
+  <div class="quiz-zone" id="quiz-3"></div>
 </section>
 
 <!-- ══════════════════════════════════════════════════
@@ -738,6 +1168,13 @@ body{background:var(--bg);color:var(--txt);font-family:'Inter',sans-serif;font-s
     </div>
     <div class="callout gold"><strong>The hardest discipline in this strategy:</strong> When the 15m is bullish but you see a perfect-looking short on the 1m — skip it. Higher timeframe bias wins every single time without exception. If you break this rule consistently, you will lose money consistently.</div>
   </div>
+
+  <div class="module-complete-wrap">
+    <div class="mcw-title">MODULE 05 COMPLETE?</div>
+    <div class="mcw-sub">Mark this module done to earn 100 XP and unlock your quiz.</div>
+    <button class="complete-btn" id="cb-4" onclick="markComplete(4)">✓ Mark Complete — Earn 100 XP</button>
+  </div>
+  <div class="quiz-zone" id="quiz-4"></div>
 </section>
 
 <!-- ══════════════════════════════════════════════════
@@ -802,6 +1239,63 @@ body{background:var(--bg);color:var(--txt);font-family:'Inter',sans-serif;font-s
     </div>
     <div class="callout red"><strong>Do not move your stop further from entry.</strong> Ever. If price is heading toward your stop — let it stop you out. Small losses are part of the 80%+ win rate equation. Moving stops turns small losses into account-ending losses. One rule. Absolute.</div>
   </div>
+
+  <!-- TRADE REVIEW EXAMPLES -->
+  <div class="div"></div>
+  <div class="sh" style="margin-bottom:24px"><div class="sh-crumb">Real Examples</div><div class="sh-title">TRADE <span class="g">REVIEWS</span></div></div>
+  <div class="trade-ex">
+    <div class="te-header"><span class="te-badge win">WINNING TRADE</span><div class="te-title">PDL Sweep → Bullish iFVG → Long</div></div>
+    <div class="te-row"><span class="te-key">Setup</span><span class="te-val">PDL swept at 9:38 AM with a sharp wick down. Bullish FVG formed during the sweep move. Price retraced into the FVG. 1-min BOS upward confirmed at 9:41 AM.</span></div>
+    <div class="te-row"><span class="te-key">Entry</span><span class="te-val">Long at 18,420 | Stop: 18,405 (15 pts) | Target: 18,455 (35 pts) | R:R = 2.3:1</span></div>
+    <div class="te-row"><span class="te-key">Result</span><span class="te-val">Took 50% at 18,435 (1:1). Moved stop to breakeven. Full target hit at 18,455. Net: +1.65R</span></div>
+    <div class="te-row"><span class="te-key">✅ Right</span><span class="te-val">All 7 rules confirmed. Waited for 1-min BOS before entry. Managed mechanically — no emotion.</span></div>
+    <div class="te-row"><span class="te-key">📚 Lesson</span><span class="te-val">Patience before entry + mechanical management = repeatable results. This is exactly the trade the model is built for.</span></div>
+  </div>
+  <div class="trade-ex">
+    <div class="te-header"><span class="te-badge loss">LOSING TRADE — RULE FOLLOWING</span><div class="te-title">Equal Lows Sweep → Stopped Out</div></div>
+    <div class="te-row"><span class="te-key">Setup</span><span class="te-val">Equal lows swept at 9:52 AM. Bullish FVG formed. 1-min BOS upward inside FVG. All 7 confirmed.</span></div>
+    <div class="te-row"><span class="te-key">Entry</span><span class="te-val">Long at 18,510 | Stop: 18,498 (12 pts) | Target: 18,534 (24 pts)</span></div>
+    <div class="te-row"><span class="te-key">Result</span><span class="te-val">Price reversed and stopped out at 18,498. Loss of 12 pts = -1R. Stop was NOT moved.</span></div>
+    <div class="te-row"><span class="te-key">✅ Right</span><span class="te-val">All 7 rules confirmed. Stop placed immediately after entry and left alone. Loss accepted cleanly.</span></div>
+    <div class="te-row"><span class="te-key">📚 Lesson</span><span class="te-val">This is a valid loss. An 80% win rate means 1 in 5 trades fails. This was that 1. The process was correct. Move on.</span></div>
+  </div>
+
+  <!-- WHAT WOULD YOU DO? -->
+  <div class="div"></div>
+  <div class="sh" style="margin-bottom:24px"><div class="sh-crumb">Practice</div><div class="sh-title">WHAT WOULD <span class="g">YOU DO?</span></div></div>
+
+  <div class="scenario-card">
+    <div class="sc-tag">SCENARIO 01</div>
+    <div class="sc-situation">It's 9:47 AM. The 15-min chart is in a clear uptrend (HH/HL). Price just swept the Previous Day Low with a sharp wick down. During the sweep, a bullish FVG formed on the 5-minute. Price is now retracing up into that FVG. A 1-minute candle just closed GREEN forming a BOS upward inside the FVG zone. No high-impact news today.</div>
+    <div class="sc-question">What do you do?</div>
+    <div class="sc-opts" id="sc1-opts">
+      <button class="sc-btn" onclick="scAns('sc1',this,false,'The FVG formed during a bearish sweep, so it is a bearish FVG — it acts as resistance, not support. Wait for it to be confirmed as an iFVG.')">Go SHORT — the FVG is bearish so price should reject here</button>
+      <button class="sc-btn" onclick="scAns('sc1',this,true,'')">Go LONG — SSL swept, bullish iFVG confirmed, 1-min BOS up, 15m bias bullish, all 7 checked ✅</button>
+      <button class="sc-btn" onclick="scAns('sc1',this,false,'Analysis paralysis. All 7 are confirmed. Waiting for another candle is not a rule — it is hesitation. The signal is the 1-min BOS inside the iFVG.')">Wait for another confirmation candle before entering</button>
+      <button class="sc-btn" onclick="scAns('sc1',this,false,'The wick going down was the SSL sweep — the true direction is bullish after the sweep, confirmed by the bullish iFVG and the uptrend structure.')">Skip — the wick went down so the trend might be reversing</button>
+    </div>
+    <div class="sc-feedback" id="sc1-fb"></div>
+  </div>
+
+  <div class="scenario-card">
+    <div class="sc-tag">SCENARIO 02</div>
+    <div class="sc-situation">It's 10:15 AM. The 15-min shows LH/LL (downtrend). Price swept the Asian session high with a wick upward and has started falling. A bearish iFVG is forming and price is approaching it. Your stop placement would give you 0.8:1 risk:reward (not quite 1:1). CPI data releases at 10:30 AM.</div>
+    <div class="sc-question">You see a short setup forming. What do you do?</div>
+    <div class="sc-opts" id="sc2-opts">
+      <button class="sc-btn" onclick="scAns('sc2',this,false,'Two checklist items fail: R:R is below 1:1 minimum AND CPI is within 15 minutes. No exceptions — checklist is all 7 or no trade.')">Take the short — downtrend + swept high is a perfect setup</button>
+      <button class="sc-btn" onclick="scAns('sc2',this,false,'Position size does not fix a failing checklist. The R:R rule and the news rule both fail. Smaller size does not change either of those facts.')">Take it with smaller position size to reduce risk</button>
+      <button class="sc-btn" onclick="scAns('sc2',this,true,'')">Skip the trade — R:R is below 1:1 AND news within 15 min. Two items fail. No trade. ✅</button>
+      <button class="sc-btn" onclick="scAns('sc2',this,false,'The checklist must be evaluated before entry, not delegated to an automated order. Two items fail regardless of order type.')">Set a limit order at the iFVG and step away</button>
+    </div>
+    <div class="sc-feedback" id="sc2-fb"></div>
+  </div>
+
+  <div class="module-complete-wrap">
+    <div class="mcw-title">MODULE 06 COMPLETE?</div>
+    <div class="mcw-sub">Mark this module done to earn 100 XP and unlock your quiz.</div>
+    <button class="complete-btn" id="cb-5" onclick="markComplete(5)">✓ Mark Complete — Earn 100 XP</button>
+  </div>
+  <div class="quiz-zone" id="quiz-5"></div>
 </section>
 
 <!-- ══════════════════════════════════════════════════
@@ -841,7 +1335,7 @@ body{background:var(--bg);color:var(--txt);font-family:'Inter',sans-serif;font-s
       <tr><td>$50,000</td><td>$2,500 (5%)</td><td style="color:var(--acc)">$1,000 (2%)</td><td>5 losses at 1% risk</td></tr>
       <tr><td>$100,000</td><td>$5,000 (5%)</td><td style="color:var(--acc)">$2,000 (2%)</td><td>5 losses at 1% risk</td></tr>
     </table>
-    <div class="callout"><strong>Set this now in TradeSea:</strong> Settings → Risk Settings → Daily Loss &amp; Profit Limits. This locks the platform automatically when you hit your limit. It removes the option to override yourself in a moment of frustration.</div>
+    <div class="callout"><strong>Set this now in TradeSea:</strong> Settings → Risk Settings → Daily Loss & Profit Limits. This locks the platform automatically when you hit your limit. It removes the option to override yourself in a moment of frustration.</div>
   </div>
 
   <div class="div"></div>
@@ -859,6 +1353,13 @@ body{background:var(--bg);color:var(--txt);font-family:'Inter',sans-serif;font-s
       <div class="quote-attr">— Mark Douglas · Trading in the Zone</div>
     </div>
   </div>
+
+  <div class="module-complete-wrap">
+    <div class="mcw-title">MODULE 07 COMPLETE?</div>
+    <div class="mcw-sub">Mark this module done to earn 100 XP and unlock your quiz.</div>
+    <button class="complete-btn" id="cb-6" onclick="markComplete(6)">✓ Mark Complete — Earn 100 XP</button>
+  </div>
+  <div class="quiz-zone" id="quiz-6"></div>
 </section>
 
 <!-- ══════════════════════════════════════════════════
@@ -887,11 +1388,12 @@ body{background:var(--bg);color:var(--txt);font-family:'Inter',sans-serif;font-s
       <div class="mini-card"><div class="mini-label gold">The Evaluation</div><div class="mini-text">Hit 8–10% profit target. Stay within 5% daily drawdown. Stay within 10% max drawdown. Trade the minimum required days. Pass both phases = funded.</div></div>
     </div>
     <table class="tbl">
-      <tr><th>Firm</th><th>Payout</th><th>Drawdown</th><th>Best For</th></tr>
-      <tr class="hr"><td>⭐ Apex Trader Funding</td><td>90%</td><td>Trailing from peak</td><td>NQ/MNQ futures — best for this strategy</td></tr>
-      <tr class="hr"><td>⭐ TopStep</td><td>90%</td><td>Fixed dollar limit</td><td>Futures-only, easy to track daily limit</td></tr>
-      <tr><td>FTMO</td><td>80–90%</td><td>5% daily / 10% max</td><td>Most established globally</td></tr>
-      <tr><td>The Funded Trader</td><td>80%</td><td>5% daily / 12% max</td><td>Verify current payout status before purchasing</td></tr>
+      <tr><th>#</th><th>Firm</th><th>Payout</th><th>Drawdown</th><th>Best For</th></tr>
+      <tr class="hr"><td>1</td><td>⭐ Tradeify Select Accounts</td><td>90%</td><td>Fixed drawdown limit</td><td>Top pick — consistent rules, fast payouts, select account flexibility</td></tr>
+      <tr class="hr"><td>2</td><td>⭐ Lucid Traders</td><td>90%</td><td>Fixed dollar limit</td><td>Clean rules, beginner-friendly evaluation structure</td></tr>
+      <tr><td>3</td><td>Take Profit Trader</td><td>80–90%</td><td>Fixed dollar limit</td><td>Straightforward evaluation with no trailing drawdown risk</td></tr>
+      <tr><td>4</td><td>My Funded Futures</td><td>80–90%</td><td>Fixed drawdown limit</td><td>Futures-focused, competitive account sizes and scaling</td></tr>
+      <tr><td>5</td><td>Apex Trader Funding</td><td>90%</td><td>Trailing from peak</td><td>NQ/MNQ futures — understand trailing drawdown before buying</td></tr>
     </table>
     <div class="callout gold"><strong>Trailing drawdown warning:</strong> With trailing drawdown firms (like Apex), your drawdown limit trails your highest profit point. If you make $2,000 then lose it all back, you've consumed $2,000 of drawdown room. Understand this before you buy. Protect early profits aggressively.</div>
   </div>
@@ -910,12 +1412,19 @@ body{background:var(--bg);color:var(--txt);font-family:'Inter',sans-serif;font-s
     </div>
     <div class="stepper" id="eval-steps">
       <div class="step-item open" onclick="ts(this)"><div class="step-left"><div class="step-circle">D1–3</div><div class="step-line"></div></div><div class="step-right"><div class="step-head">Trade at 50–75% of normal size</div><div class="step-body"><p>Your only goal for the first 3 days is zero violations. Get comfortable with the account rules. Understand the drawdown mechanics. Small profits are fine. Surviving these days intact IS winning.</p><div class="hl g">The evaluation is a risk management test — not a profit maximization contest. The firms want to see that you won't blow up. Prove it by not blowing up.</div></div></div></div>
-      <div class="step-item" onclick="ts(this)"><div class="step-left"><div class="step-circle">D4+</div><div class="step-line"></div></div><div class="step-right"><div class="step-head">Normal sizing if P&amp;L is positive</div><div class="step-body"><p>You have a cushion now. A normal bad day cannot threaten the evaluation. Trade your standard size with confidence. Stay consistent with the process that got you to this point.</p></div></div></div>
+      <div class="step-item" onclick="ts(this)"><div class="step-left"><div class="step-circle">D4+</div><div class="step-line"></div></div><div class="step-right"><div class="step-head">Normal sizing if P&L is positive</div><div class="step-body"><p>You have a cushion now. A normal bad day cannot threaten the evaluation. Trade your standard size with confidence. Stay consistent with the process that got you to this point.</p></div></div></div>
       <div class="step-item" onclick="ts(this)"><div class="step-left"><div class="step-circle">Near Target</div><div class="step-line"></div></div><div class="step-right"><div class="step-head">Reduce to 50% size</div><div class="step-body"><p>If you need 2% more profit to pass — cut position size in half. A smaller profit still passes. The fee you paid and the work you've done are now protected. Don't reach for max profit here.</p><div class="hl y">Tiny win = evaluation passed. Greed at the finish line = evaluation failed. Protect what you've built.</div></div></div></div>
       <div class="step-item" onclick="ts(this)"><div class="step-left"><div class="step-circle">Bad Day</div><div class="step-line"></div></div><div class="step-right"><div class="step-head">Stop at your 2.5% personal limit</div><div class="step-body"><p>Not "one more to recover it." Close the platform. The evaluation is still there tomorrow. Evaluations are failed one revenge trade at a time — not one bad setup at a time.</p></div></div></div>
     </div>
     <div class="callout red"><strong>#1 reason evaluations fail:</strong> Hitting the daily drawdown limit on one bad day from revenge trading after an initial loss. Not bad setups. Not bad strategy. Emotional response to the first loss of the day. The psychology module is not separate from this module — it IS this module.</div>
   </div>
+
+  <div class="module-complete-wrap">
+    <div class="mcw-title">MODULE 08 COMPLETE?</div>
+    <div class="mcw-sub">Mark this module done to earn 100 XP and unlock your quiz.</div>
+    <button class="complete-btn" id="cb-7" onclick="markComplete(7)">✓ Mark Complete — Earn 100 XP</button>
+  </div>
+  <div class="quiz-zone" id="quiz-7"></div>
 </section>
 
 <!-- ══════════════════════════════════════════════════
@@ -975,6 +1484,36 @@ body{background:var(--bg);color:var(--txt);font-family:'Inter',sans-serif;font-s
       <div class="quote-attr">— Movin Trades · Learn. Trade. Elevate.</div>
     </div>
   </div>
+
+  <!-- COMMON MISTAKES DATABASE -->
+  <div class="div"></div>
+  <div class="sh" style="margin-bottom:24px"><div class="sh-crumb">Self-Improvement</div><div class="sh-title">COMMON <span class="r">MISTAKES</span></div></div>
+  <div class="mistake-db">
+    <div class="mistake-card"><div class="mistake-head" onclick="toggleMistake(this)"><span class="mistake-icon">⚠️</span><span class="mistake-name">Moving my stop loss further from entry</span><span class="mistake-arr">▼</span></div><div class="mistake-body">This is the fastest way to turn a small, manageable loss into an account-threatening one. Your brain rationalizes it as "giving the trade more room" — but it is simply avoiding pain at a larger cost.<div class="mistake-fix">✅ Fix: Pre-set your stop before entry and physically step back from the keyboard. Ask: "Would I enter this trade with this stop placement?" If yes, it stays. Non-negotiable.</div></div></div>
+    <div class="mistake-card"><div class="mistake-head" onclick="toggleMistake(this)"><span class="mistake-icon">🕛</span><span class="mistake-name">Trading during NY Lunch (11 AM – 1 PM)</span><span class="mistake-arr">▼</span></div><div class="mistake-body">Volume drops, spreads widen, and the market chops with no real direction. Any "setup" you see in this window is noise. The losses here are not strategy losses — they are discipline losses.<div class="mistake-fix">✅ Fix: Set a phone alarm at 11:00 AM that says "CLOSE PLATFORM." Close it. Not minimize — close. This is a rule with no exceptions.</div></div></div>
+    <div class="mistake-card"><div class="mistake-head" onclick="toggleMistake(this)"><span class="mistake-icon">📋</span><span class="mistake-name">Taking a trade without all 7 checklist items</span><span class="mistake-arr">▼</span></div><div class="mistake-body">Every checklist exception feels justified in the moment. "6 of 7 is basically all 7." It is not. Each item exists because it matters. Removing one removes a layer of edge.<div class="mistake-fix">✅ Fix: Open the Entry Checklist tool (✅ button, bottom right) before every trade. If you can't click all 7, there is no trade — only observation.</div></div></div>
+    <div class="mistake-card"><div class="mistake-head" onclick="toggleMistake(this)"><span class="mistake-icon">😤</span><span class="mistake-name">Revenge trading after a loss</span><span class="mistake-arr">▼</span></div><div class="mistake-body">Revenge trading is emotion pretending to be strategy. The next trade is taken to "get it back" — not because the setup confirms. This is how one -1R becomes -5R in a single session.<div class="mistake-fix">✅ Fix: After any loss, open your trade journal (📓 button) and write one sentence before looking at the chart again. This 60-second pause breaks the revenge cycle.</div></div></div>
+    <div class="mistake-card"><div class="mistake-head" onclick="toggleMistake(this)"><span class="mistake-icon">🔄</span><span class="mistake-name">Switching strategies after a losing week</span><span class="mistake-arr">▼</span></div><div class="mistake-body">The strategy is not broken. Review the trades honestly: Were all 7 rules present? Did you follow them exactly? In 90% of cases, the strategy performed correctly and the trader did not.<div class="mistake-fix">✅ Fix: Before changing anything, review your last 10 trades against the checklist. If rules were followed = variance, not failure. Fix behavior, not the strategy.</div></div></div>
+    <div class="mistake-card"><div class="mistake-head" onclick="toggleMistake(this)"><span class="mistake-icon">📰</span><span class="mistake-name">Trading on high-impact news days</span><span class="mistake-arr">▼</span></div><div class="mistake-body">NFP, CPI, and FOMC can move NQ 100+ points in seconds with no setup, no pattern, and no warning. Any stop can be spiked through instantly. This is not a risk worth taking.<div class="mistake-fix">✅ Fix: Check ForexFactory before opening charts. Add NFP/CPI/FOMC dates to your calendar with a "NO TRADE" block. The decision is made the night before — not at 9:29 AM.</div></div></div>
+    <div class="mistake-card"><div class="mistake-head" onclick="toggleMistake(this)"><span class="mistake-icon">💰</span><span class="mistake-name">Not taking 50% at 1:1 and moving stop to breakeven</span><span class="mistake-arr">▼</span></div><div class="mistake-body">Greed. The trade is winning and your brain wants more. So you hold through the 1:1 level hoping for a bigger move — then price reverses and you give it all back or stop out at a loss.<div class="mistake-fix">✅ Fix: This is a mechanical action that must happen automatically. Set a price alert or bracket order at your 1:1 level before entry so the decision is already made.</div></div></div>
+    <div class="mistake-card"><div class="mistake-head" onclick="toggleMistake(this)"><span class="mistake-icon">📊</span><span class="mistake-name">Overtrading — taking 5+ trades per session</span><span class="mistake-arr">▼</span></div><div class="mistake-body">More trades does not mean more money. After 2–3 trades, your decision quality degrades. Trades 4 and 5 are usually forced setups taken out of boredom or to justify being at the desk.<div class="mistake-fix">✅ Fix: Set a hard limit of 2 trades per session. After 2 trades — win or lose — close the platform. One clean trade beats five forced ones every single week.</div></div></div>
+  </div>
+
+  <!-- JOURNAL PROMPTS -->
+  <div class="sh" style="margin-bottom:24px"><div class="sh-crumb">Self-Reflection</div><div class="sh-title">JOURNAL <span class="g">PROMPTS</span></div></div>
+  <div class="journal-prompt-grid">
+    <div class="jp-card" onclick="openModal('journal-modal')"><span class="jp-icon">📈</span><div class="jp-title">After a winning trade</div><div class="jp-q">"What did I do correctly? Did I follow all 7 rules? How did I manage the trade after entry?"</div></div>
+    <div class="jp-card" onclick="openModal('journal-modal')"><span class="jp-icon">📉</span><div class="jp-title">After a losing trade</div><div class="jp-q">"Were all 7 rules present? Did I follow them exactly? What emotion was I feeling before entry?"</div></div>
+    <div class="jp-card" onclick="openModal('journal-modal')"><span class="jp-icon">🤔</span><div class="jp-title">After a skipped setup</div><div class="jp-q">"Why did I skip it? Was it discipline or hesitation? If it played out — what would I do differently?"</div></div>
+    <div class="jp-card" onclick="openModal('journal-modal')"><span class="jp-icon">📅</span><div class="jp-title">End of week review</div><div class="jp-q">"What was my strongest trade this week? What mistake did I repeat? What is my focus for next week?"</div></div>
+  </div>
+
+  <div class="module-complete-wrap">
+    <div class="mcw-title">COURSE COMPLETE?</div>
+    <div class="mcw-sub">Mark the Playbook complete to earn 100 XP and finish your Zero to Funded journey.</div>
+    <button class="complete-btn" id="cb-8" onclick="markComplete(8)">✓ Mark Complete — Earn 100 XP</button>
+  </div>
+  <div class="quiz-zone" id="quiz-8"></div>
 </section>
 
 <!-- ══════════════════════════════════════════════════
@@ -1029,19 +1568,33 @@ body{background:var(--bg);color:var(--txt);font-family:'Inter',sans-serif;font-s
 </div>
 
 <script>
-const secs = document.querySelectorAll('.sec');
-const nbs  = document.querySelectorAll('.nb');
-const hmods= document.querySelectorAll('.hmod');
+// ── NAV & SECTION SHOW ──
+function getAllSecs(){return document.querySelectorAll('.sec')}
+function getAllNbs(){return document.querySelectorAll('.nb')}
+
+function showDash(){
+  getAllSecs().forEach(s=>s.classList.remove('on'));
+  document.getElementById('s-dash').classList.add('on');
+  getAllNbs().forEach(b=>b.classList.remove('on'));
+  document.getElementById('nb-dash').classList.add('on');
+  document.querySelector('.nav').scrollIntoView({behavior:'smooth'});
+  updateDashboard();
+}
 
 function show(i){
-  secs.forEach((s,j)=>s.classList.toggle('on',j===i));
-  nbs.forEach((b,j)=>b.classList.toggle('on',j===i));
-  hmods.forEach((m,j)=>m.classList.toggle('on',j===i));
+  getAllSecs().forEach(s=>s.classList.remove('on'));
+  getAllNbs().forEach(b=>b.classList.remove('on'));
+  const modSecs=[...document.querySelectorAll('.sec')].filter(s=>s.id!=='s-dash');
+  if(modSecs[i])modSecs[i].classList.add('on');
+  const modNbs=[...document.querySelectorAll('.nb')].filter(b=>b.id!=='nb-dash');
+  if(modNbs[i])modNbs[i].classList.add('on');
   document.querySelector('.nav').scrollIntoView({behavior:'smooth'});
 }
-function jumpTo(i,el){
-  show(i);
-  document.querySelector('.nav').scrollIntoView({behavior:'smooth'});
+function jumpTo(i,el){show(i);}
+function goNextModule(){
+  const done=getP().completed||[];
+  for(let i=0;i<9;i++){if(!done.includes(i)){show(i);return;}}
+  show(8);
 }
 
 function ts(el){
@@ -1050,6 +1603,547 @@ function ts(el){
   el.classList.toggle('open');
 }
 function ck(el){el.classList.toggle('done');}
+
+// ── SIM 1: CANDLE CHALLENGE ──────────────────────────────
+const S1_CANDLES=[
+  {type:'bull', o:0.30,c:0.75,h:0.80,l:0.25},
+  {type:'bear', o:0.70,c:0.25,h:0.75,l:0.20},
+  {type:'doji', o:0.50,c:0.51,h:0.80,l:0.20},
+  {type:'rejH', o:0.40,c:0.45,h:0.85,l:0.35},
+  {type:'rejL', o:0.60,c:0.55,h:0.65,l:0.15},
+  {type:'bull', o:0.35,c:0.80,h:0.83,l:0.32},
+  {type:'bear', o:0.75,c:0.30,h:0.78,l:0.27},
+  {type:'doji', o:0.50,c:0.50,h:0.88,l:0.48},
+];
+const S1_FB={
+  bull:'✅ Correct! Big green body, tiny wicks — buyers dominated the whole period.',
+  bear:'✅ Correct! Big red body, tiny wicks — sellers were in full control.',
+  doji:'✅ Correct! Open ≈ Close = indecision. Neither side won.',
+  rejH:'✅ Correct! Long upper wick = buyers pushed price up, sellers rejected it hard.',
+  rejL:'✅ Correct! Long lower wick = sellers pushed price down, buyers absorbed it all.',
+};
+const S1_WRONG={
+  bull:'❌ Look at the body — large and green. Open at bottom, close at top. Buyers controlled.',
+  bear:'❌ Look at the body — large and red. Open at top, close at bottom. Sellers controlled.',
+  doji:'❌ Open and close are almost equal — that\'s indecision, not directional bias.',
+  rejH:'❌ That long upper wick means price spiked up then got rejected back down. Bearish signal.',
+  rejL:'❌ That long lower wick means price dipped then buyers absorbed everything. Bullish signal.',
+};
+let s1Idx=0,s1Score=0,s1Answered=false;
+
+function s1Draw(){
+  const cvs=document.getElementById('s1-cvs');if(!cvs)return;
+  const W=cvs.offsetWidth||600,H=200;
+  cvs.width=W;cvs.height=H;
+  const ctx=cvs.getContext('2d');
+  ctx.clearRect(0,0,W,H);
+  const cd=S1_CANDLES[s1Idx];
+  const pad=32,avail=H-pad*2;
+  const x=W/2,wid=Math.max(32,W*0.07);
+  const bull=cd.c>=cd.o;
+  const yH=pad+avail*(1-cd.h),yL=pad+avail*(1-cd.l);
+  const yO=pad+avail*(1-cd.o),yC=pad+avail*(1-cd.c);
+  const bodyT=Math.min(yO,yC),bodyH=Math.max(Math.abs(yC-yO),4);
+  const col=bull?'#7dff00':'#ff3e3e';
+  ctx.strokeStyle=col;ctx.lineWidth=2;
+  ctx.beginPath();ctx.moveTo(x,yH);ctx.lineTo(x,bodyT);ctx.stroke();
+  ctx.beginPath();ctx.moveTo(x,bodyT+bodyH);ctx.lineTo(x,yL);ctx.stroke();
+  ctx.fillStyle=col;
+  ctx.fillRect(x-wid/2,bodyT,wid,bodyH);
+  ctx.strokeRect(x-wid/2,bodyT,wid,bodyH);
+  ctx.fillStyle='#5a7a5a';ctx.font='11px monospace';ctx.textAlign='center';
+  ctx.fillText('H',x,yH-6);
+  ctx.fillText('L',x,yL+14);
+  ctx.fillStyle=bull?'#aee870':'#d46060';
+  ctx.textAlign='right';
+  ctx.fillText(bull?'O':'O',x-wid/2-8,Math.max(yO,yC)+5);
+  ctx.fillText(bull?'C':'C',x-wid/2-8,Math.min(yO,yC)-3);
+  document.getElementById('s1-score').textContent=(s1Idx+1)+' / '+S1_CANDLES.length;
+}
+
+function s1Ans(btn,ans){
+  if(s1Answered)return;
+  s1Answered=true;
+  const correct=S1_CANDLES[s1Idx].type;
+  document.querySelectorAll('#s1-answers .sans-btn').forEach(b=>b.disabled=true);
+  const fb=document.getElementById('s1-fb');
+  if(ans===correct){
+    s1Score++;
+    btn.classList.add('ok');
+    fb.className='sim-fb show ok';fb.textContent=S1_FB[correct];
+  } else {
+    btn.classList.add('bad');
+    document.querySelectorAll('#s1-answers .sans-btn').forEach(b=>{
+      if(b.getAttribute('onclick')&&b.getAttribute('onclick').includes("'"+correct+"'"))b.classList.add('ok');
+    });
+    fb.className='sim-fb show bad';fb.textContent=S1_WRONG[correct];
+  }
+  const streak=document.getElementById('s1-streak');
+  if(streak)streak.textContent=s1Score>0?'🔥 '+s1Score:'';
+}
+
+function s1Next(){
+  s1Idx=(s1Idx+1)%S1_CANDLES.length;
+  s1Answered=false;
+  document.querySelectorAll('#s1-answers .sans-btn').forEach(b=>{b.disabled=false;b.className='sans-btn';});
+  const fb=document.getElementById('s1-fb');fb.className='sim-fb';fb.textContent='';
+  setTimeout(s1Draw,10);
+}
+
+// ── SIM 2: STRUCTURE MAPPER ──────────────────────────────
+const S2_DATA=[
+  {o:0.45,c:0.55,h:0.60,l:0.40},
+  {o:0.55,c:0.65,h:0.72,l:0.52},
+  {o:0.65,c:0.58,h:0.70,l:0.55},
+  {o:0.58,c:0.72,h:0.78,l:0.56},
+  {o:0.72,c:0.60,h:0.75,l:0.55},
+  {o:0.60,c:0.50,h:0.62,l:0.45},
+  {o:0.50,c:0.56,h:0.58,l:0.38},
+  {o:0.56,c:0.68,h:0.72,l:0.53},
+  {o:0.68,c:0.62,h:0.70,l:0.58},
+  {o:0.62,c:0.75,h:0.80,l:0.60},
+  {o:0.75,c:0.65,h:0.78,l:0.60},
+  {o:0.65,c:0.55,h:0.67,l:0.48},
+];
+// correct answers: swing highs at index 3,9 — swing lows at 6,11
+const S2_ANS={sh:[3,9],sl:[6,11]};
+let s2Marks={sh:[],sl:[]},s2CurMode='sh';
+
+function s2Mode(m){
+  s2CurMode=m;
+  document.getElementById('s2-sh-btn').className='sbtn-mode'+(m==='sh'?' on':'');
+  document.getElementById('s2-sl-btn').className='sbtn-mode'+(m==='sl'?' ron':'');
+}
+
+function s2Draw(){
+  const cvs=document.getElementById('s2-cvs');if(!cvs)return;
+  const W=cvs.offsetWidth||600,H=200;
+  cvs.width=W;cvs.height=H;
+  const ctx=cvs.getContext('2d');
+  ctx.clearRect(0,0,W,H);
+  const n=S2_DATA.length,pad=24,avail=H-pad*2;
+  const slotW=W/n;
+  S2_DATA.forEach((cd,i)=>{
+    const x=slotW*i+slotW/2,wid=Math.max(6,slotW*0.42);
+    const bull=cd.c>=cd.o;
+    const yH=pad+avail*(1-cd.h),yL=pad+avail*(1-cd.l);
+    const yO=pad+avail*(1-cd.o),yC=pad+avail*(1-cd.c);
+    const bodyT=Math.min(yO,yC),bodyH=Math.max(Math.abs(yC-yO),2);
+    if(s2Marks.sh.includes(i)){
+      ctx.strokeStyle='rgba(125,255,0,0.7)';ctx.lineWidth=2;
+      ctx.beginPath();ctx.arc(x,yH,9,0,Math.PI*2);ctx.stroke();
+    }
+    if(s2Marks.sl.includes(i)){
+      ctx.strokeStyle='rgba(255,62,62,0.7)';ctx.lineWidth=2;
+      ctx.beginPath();ctx.arc(x,yL,9,0,Math.PI*2);ctx.stroke();
+    }
+    ctx.strokeStyle=bull?'#7dff00':'#ff3e3e';ctx.lineWidth=1.5;
+    ctx.beginPath();ctx.moveTo(x,yH);ctx.lineTo(x,bodyT);ctx.stroke();
+    ctx.beginPath();ctx.moveTo(x,bodyT+bodyH);ctx.lineTo(x,yL);ctx.stroke();
+    ctx.fillStyle=bull?'rgba(125,255,0,0.75)':'rgba(255,62,62,0.75)';
+    ctx.fillRect(x-wid/2,bodyT,wid,bodyH);
+  });
+}
+
+function s2Click(e){
+  const cvs=document.getElementById('s2-cvs');if(!cvs)return;
+  const rect=cvs.getBoundingClientRect();
+  const xPx=(e.clientX-rect.left)*(cvs.width/rect.width);
+  const n=S2_DATA.length,slotW=cvs.width/n;
+  const i=Math.min(n-1,Math.max(0,Math.floor(xPx/slotW)));
+  const arr=s2Marks[s2CurMode];
+  const pos=arr.indexOf(i);
+  if(pos>=0)arr.splice(pos,1);else arr.push(i);
+  s2Draw();
+}
+
+function s2Check(){
+  const fb=document.getElementById('s2-fb');
+  const shOk=JSON.stringify(s2Marks.sh.slice().sort((a,b)=>a-b))===JSON.stringify(S2_ANS.sh);
+  const slOk=JSON.stringify(s2Marks.sl.slice().sort((a,b)=>a-b))===JSON.stringify(S2_ANS.sl);
+  if(shOk&&slOk){
+    fb.className='sim-fb show ok';
+    fb.textContent='✅ Perfect! You correctly identified all swing highs (green circles) and swing lows (red circles). This is exactly the structure mapping you do before 9:30 AM.';
+  } else {
+    let msg='❌ Not quite. ';
+    if(!shOk)msg+='Swing highs are the tallest peaks — candles 4 and 10. ';
+    if(!slOk)msg+='Swing lows are the deepest valleys — candles 7 and 12. ';
+    msg+='Hit Reset and try again.';
+    fb.className='sim-fb show bad';fb.textContent=msg;
+  }
+}
+
+function s2Reset(){
+  s2Marks={sh:[],sl:[]};
+  document.getElementById('s2-fb').className='sim-fb';
+  s2Draw();
+}
+
+window.addEventListener('load',()=>{
+  setTimeout(()=>{s1Draw();s2Draw();},120);
+  const c2=document.getElementById('s2-cvs');
+  if(c2)c2.addEventListener('click',s2Click);
+  initApp();
+});
+window.addEventListener('resize',()=>{s1Draw();s2Draw();});
+
+// ── PROGRESS SYSTEM ──
+const PROG_KEY='mt-progress';
+function getP(){return JSON.parse(localStorage.getItem(PROG_KEY)||'{}')}
+function saveP(p){localStorage.setItem(PROG_KEY,JSON.stringify(p))}
+
+function getLevelTitle(lvl){
+  const t=['Rookie Trader','Chart Reader','Structure Student','Liquidity Learner','FVG Analyst','Order Flow Reader','The Strategist','Risk Manager','Funded Candidate','Funded Trader'];
+  return t[Math.min(9,Math.floor((lvl-1)/5))];
+}
+
+function addXP(amount,reason){
+  const p=getP();
+  p.xp=(p.xp||0)+amount;
+  const newLevel=Math.min(50,Math.floor(p.xp/150)+1);
+  const oldLevel=p.level||1;
+  p.level=newLevel;
+  saveP(p);
+  showToast('⚡ +'+amount+' XP — '+reason,'xp');
+  if(newLevel>oldLevel)setTimeout(()=>showToast('🎉 Level Up! You are now Level '+newLevel+' — '+getLevelTitle(newLevel),'ach'),800);
+  checkAchievements(p);
+  updateDashboard();
+}
+
+function updateDashboard(){
+  const p=getP();
+  const xp=p.xp||0;
+  const lvl=p.level||1;
+  const done=(p.completed||[]).length;
+  const quizzes=(p.quizPassed||[]).length;
+  const pct=Math.round(done/9*100);
+  const xpInLevel=xp%150;
+  const xpPct=Math.round(xpInLevel/150*100);
+
+  const set=(id,v)=>{const e=document.getElementById(id);if(e)e.textContent=v};
+  const setW=(id,w)=>{const e=document.getElementById(id);if(e)e.style.width=w+'%'};
+
+  set('d-level',lvl);set('d-level-title',getLevelTitle(lvl));
+  set('d-xp-label',xpInLevel+' / 150 XP to Level '+(lvl+1));
+  setW('d-xp-bar',xpPct);
+  set('d-xp',xp);set('d-streak',p.streak||0);
+  set('d-done',done+'/9');set('d-quizzes',quizzes+'/9');
+  setW('d-overall-bar',pct);set('d-overall-pct',pct+'%');
+  set('nav-pct',pct+'%');
+
+  // Module cards
+  for(let i=0;i<9;i++){
+    const isDone=(p.completed||[]).includes(i);
+    const card=document.getElementById('mc-'+i);
+    const badge=document.getElementById('mcb-'+i);
+    const bar=document.getElementById('mcp-'+i);
+    const btn=document.getElementById('cb-'+i);
+    if(card)card.classList.toggle('mc-done',isDone);
+    if(badge){badge.textContent=isDone?'✅ Complete':'Not Started';badge.className='mc-badge '+(isDone?'done':'pending');}
+    if(bar)bar.style.width=(isDone?'100':'0')+'%';
+    if(btn&&isDone){btn.textContent='✅ Module Complete';btn.classList.add('done');}
+    const nb=document.getElementById('nb-'+i);
+    if(nb)nb.classList.toggle('nb-done',isDone);
+  }
+
+  // Next action
+  const nextMod=['01 — The Mental Game','02 — Markets From Zero','03 — Liquidity','04 — FVG & iFVG','05 — Order Flow','06 — The Full Strategy','07 — Risk & Sizing','08 — Prop Firms','09 — The Playbook'];
+  const nextDesc=['Master your psychology before touching a chart.','Build the foundation every concept depends on.','Learn where stops live and how sweeps work.','The imbalance entry and its exact trigger.','Confirmation layer — when to pull the trigger.','Combine everything into one repeatable model.','The 1% rule and how to survive drawdowns.','Pass the evaluation and trade funded capital.','Your daily routine, checklists, and journal.'];
+  const nextIdx=(p.completed||[]).length;
+  if(nextIdx<9){
+    const nt=document.getElementById('na-title'),nd=document.getElementById('na-desc');
+    if(nt)nt.textContent='Start Module '+nextMod[nextIdx];
+    if(nd)nd.textContent=nextDesc[nextIdx];
+  } else {
+    const nc=document.getElementById('next-action-card');
+    if(nc){nc.querySelector('.na-title').textContent='🏆 Course Complete — You are Funded Ready';nc.querySelector('.na-desc').textContent='All 9 modules done. Review the Playbook daily.';}
+  }
+  checkAchievements(p);
+}
+
+// ── ACHIEVEMENTS ──
+const ACH_MAP={
+  'first-step':{check:p=>(p.completed||[]).length>=1,msg:'🥇 First Step unlocked!'},
+  'mindset':{check:p=>(p.completed||[]).includes(0),msg:'🧠 Mindset Master unlocked!'},
+  'chart':{check:p=>(p.completed||[]).includes(1),msg:'📈 Chart Reader unlocked!'},
+  'hunter':{check:p=>(p.completed||[]).includes(2),msg:'💧 Liquidity Hunter unlocked!'},
+  'gap':{check:p=>(p.completed||[]).includes(3),msg:'📊 Gap Trader unlocked!'},
+  'flow':{check:p=>(p.completed||[]).includes(4),msg:'🌊 Flow State unlocked!'},
+  'model':{check:p=>(p.completed||[]).includes(5),msg:'✅ The Model unlocked!'},
+  'risk':{check:p=>(p.completed||[]).includes(6),msg:'🛡️ Risk Pro unlocked!'},
+  'funded':{check:p=>(p.completed||[]).includes(7),msg:'🏢 Funded Ready unlocked!'},
+  'full':{check:p=>(p.completed||[]).length>=9,msg:'🏆 Full Circle — Course Complete!'},
+  'quiz':{check:p=>(p.quizPassed||[]).length>=9,msg:'📝 Quiz King unlocked!'},
+  'journal':{check:p=>(p.journalCount||0)>=5,msg:'📓 Journaler unlocked!'},
+  'streak':{check:p=>(p.streak||0)>=7,msg:'🔥 7-Day Streak unlocked!'},
+};
+function checkAchievements(p){
+  const earned=p.achievements||[];
+  Object.keys(ACH_MAP).forEach(id=>{
+    if(!earned.includes(id)&&ACH_MAP[id].check(p)){
+      earned.push(id);
+      p.achievements=earned;
+      saveP(p);
+      showToast(ACH_MAP[id].msg,'ach');
+      const el=document.getElementById('ach-'+id);
+      if(el)el.classList.add('unlocked');
+    } else if(earned.includes(id)){
+      const el=document.getElementById('ach-'+id);
+      if(el)el.classList.add('unlocked');
+    }
+  });
+}
+
+// ── STREAK ──
+function updateStreak(){
+  const p=getP();
+  const today=new Date().toDateString();
+  const yesterday=new Date(Date.now()-86400000).toDateString();
+  if(p.lastVisit===today)return;
+  if(p.lastVisit===yesterday)p.streak=(p.streak||0)+1;
+  else p.streak=1;
+  p.longestStreak=Math.max(p.longestStreak||0,p.streak);
+  p.lastVisit=today;
+  saveP(p);
+  document.getElementById('checkin-date').textContent=today;
+}
+
+// ── MODULE COMPLETION ──
+function markComplete(idx){
+  const p=getP();
+  if((p.completed||[]).includes(idx)){showToast('Already complete! Keep going.','info');return;}
+  p.completed=[...(p.completed||[]),idx];
+  saveP(p);
+  addXP(100,'Module Complete');
+  renderQuiz(idx);
+}
+
+// ── TOAST ──
+function showToast(msg,type){
+  const c=document.getElementById('toast-container');if(!c)return;
+  const t=document.createElement('div');
+  t.className='toast '+(type||'');t.textContent=msg;
+  c.appendChild(t);
+  setTimeout(()=>{t.style.opacity='0';t.style.transition='opacity .4s';setTimeout(()=>t.remove(),400);},3000);
+}
+
+// ── MODALS ──
+function openModal(id){document.getElementById(id).classList.add('open')}
+function closeModal(id){document.getElementById(id).classList.remove('open')}
+document.addEventListener('click',e=>{if(e.target.classList.contains('modal-overlay'))e.target.classList.remove('open');});
+
+// ── CHECK-IN ──
+let ciAnswers={};
+function ciToggle(btn,val){
+  const item=btn.closest('.ci-item,.modal-field');
+  item.querySelectorAll('.ci-btn').forEach(b=>b.classList.remove('on'));
+  btn.classList.add('on');
+  ciAnswers[btn.closest('.ci-item')?.dataset?.idx||Math.random()]=val;
+}
+function submitCheckin(){
+  const nos=[...document.querySelectorAll('#checkin-items .ci-btn.no.on')];
+  const warn=document.getElementById('ci-warn');
+  if(nos.length>0){warn.classList.add('show');}else{warn.classList.remove('show');}
+  const p=getP();
+  const today=new Date().toDateString();
+  if(!(p.checkinDates||[]).includes(today)){
+    p.checkinDates=[...(p.checkinDates||[]),today];
+    saveP(p);
+    addXP(10,'Daily Check-In');
+  }
+  setTimeout(()=>closeModal('checkin-modal'),500);
+}
+
+// ── JOURNAL ──
+let jResult=null,jEmoji=null,jStars=0;
+function setResult(btn,val){
+  document.querySelectorAll('.result-btn').forEach(b=>b.classList.remove('on'));
+  btn.classList.add('on');jResult=val;
+}
+function setEmoji(btn){
+  document.querySelectorAll('.emoji-btn').forEach(b=>b.classList.remove('on'));
+  btn.classList.add('on');jEmoji=btn.textContent;
+}
+function setStar(n){
+  jStars=n;
+  document.querySelectorAll('#j-stars .star-btn').forEach((b,i)=>b.classList.toggle('on',i<n));
+}
+function submitJournal(){
+  const p=getP();
+  p.journalCount=(p.journalCount||0)+1;
+  p.journalEntries=[...(p.journalEntries||[]),{date:new Date().toDateString(),setup:document.getElementById('j-setup')?.value,result:jResult,stars:jStars}];
+  saveP(p);
+  addXP(20,'Journal Entry');
+  document.getElementById('j-setup').value='';
+  document.getElementById('j-right').value='';
+  document.getElementById('j-wrong').value='';
+  jResult=null;jEmoji=null;jStars=0;
+  document.querySelectorAll('.result-btn,.emoji-btn,.star-btn').forEach(b=>b.classList.remove('on'));
+  closeModal('journal-modal');
+}
+
+// ── ENTRY CHECKLIST ──
+let entryConf=0;
+function toggleEcl(el){
+  el.classList.toggle('checked');
+  updateEntryBtn();
+}
+function setEntryConf(n){
+  entryConf=n;
+  document.querySelectorAll('#entry-stars .star-btn').forEach((b,i)=>b.classList.toggle('on',i<n));
+  updateEntryBtn();
+}
+function updateEntryBtn(){
+  const checked=document.querySelectorAll('#entry-cl-items .checked').length;
+  const btn=document.getElementById('exec-btn');
+  if(checked===7&&entryConf>=1){btn.className='exec-btn ready';btn.textContent='EXECUTE TRADE ✓';}
+  else{btn.className='exec-btn not-ready';btn.textContent='CHECK ALL 7 ITEMS FIRST ('+(7-checked)+' remaining)';}
+}
+function resetEcl(){
+  document.querySelectorAll('#entry-cl-items .entry-cl-item').forEach(el=>el.classList.remove('checked'));
+  entryConf=0;
+  document.querySelectorAll('#entry-stars .star-btn').forEach(b=>b.classList.remove('on'));
+  updateEntryBtn();
+  closeModal('entry-modal');
+}
+
+// ── GLOSSARY ──
+function filterGlossary(q){
+  const items=document.querySelectorAll('#gloss-list .gloss-item');
+  items.forEach(item=>{
+    const text=item.textContent.toLowerCase();
+    item.style.display=text.includes(q.toLowerCase())?'':'none';
+  });
+}
+
+// ── SCENARIOS ──
+function scAns(id,btn,isCorrect,wrongMsg){
+  const opts=document.querySelectorAll('#'+id+'-opts .sc-btn');
+  opts.forEach(b=>b.disabled=true);
+  const fb=document.getElementById(id+'-fb');
+  if(isCorrect){
+    btn.classList.add('correct');
+    fb.className='sc-feedback show ok';
+    fb.textContent='✅ Correct! '+btn.textContent.replace('✅','');
+    showToast('✅ Correct scenario answer!','xp');
+  } else {
+    btn.classList.add('wrong');
+    opts.forEach(b=>{if(b.getAttribute('onclick')&&b.getAttribute('onclick').includes('true'))b.classList.add('correct');});
+    fb.className='sc-feedback show bad';
+    fb.textContent='❌ '+wrongMsg;
+  }
+}
+
+// ── MISTAKE ACCORDION ──
+function toggleMistake(head){
+  const card=head.closest('.mistake-card');
+  card.classList.toggle('open');
+}
+
+// ── QUIZZES ──
+const QUIZ_DATA=[
+  [{q:'After 3 consecutive losses, the correct response is:',opts:['Take revenge trades to recover','Switch to a new strategy immediately','Review all 3 trades and rest the next day','Double position size to break even'],ans:2},
+   {q:'A rule-following losing trade is:',opts:['A failure — the strategy is broken','A success — the edge works over 100+ trades','A reason to reduce size permanently','A sign you need more screen time'],ans:1}],
+  [{q:'The ONLY session you should trade in is:',opts:['3–5 AM London Open','8–9:30 AM NY Pre-Market','9:30–11:00 AM NY Open Killzone','1:30–4:00 PM NY Afternoon'],ans:2},
+   {q:'CHoCH (Change of Character) signals:',opts:['The trend is continuing strongly','Add to your position now','An early warning the trend may be reversing','Volume is increasing — great entry'],ans:2}],
+  [{q:'Buy-Side Liquidity (BSL) is located:',opts:['Below swing lows','Inside FVG zones','Above swing highs and equal highs','At round numbers only'],ans:2},
+   {q:'A liquidity sweep on a candle chart looks like:',opts:['A clean breakout with continuation','A long wick through a key level that closes back inside','Price bouncing perfectly at support','A gap between candles'],ans:1}],
+  [{q:'Which FVGs should you prioritize?',opts:['Any FVG you can find on any timeframe','FVGs from the previous week','FVGs created during or right after a liquidity sweep','Daily chart FVGs only'],ans:2},
+   {q:'An iFVG (Inverse FVG) forms when:',opts:['Price passes through the FVG cleanly','A new gap is created in the other direction','Price enters the FVG and bounces — flipping its role','The FVG has been filled completely'],ans:2}],
+  [{q:'What confirms your entry on the 1-minute chart?',opts:['Any green candle forming','MACD crossing the signal line','A 1-min BOS in trade direction while price is inside the iFVG','RSI reading above 70'],ans:2},
+   {q:'If the 15-minute is bullish but you see a short on the 1-minute:',opts:['Take it — great momentum opportunity','Take it with half position size','Skip it — higher timeframe bias always wins','Confirm on the 5-minute first'],ans:2}],
+  [{q:'How many checklist items must be confirmed before taking a trade?',opts:['5 of 7 is close enough','At least 4 key items','6 of 7 is sufficient','All 7 — no exceptions, ever'],ans:3},
+   {q:'When you reach 1:1 risk:reward on a winning trade, you should:',opts:['Hold for the full target — more is more','Close the entire position immediately','Take 50% off and move stop to breakeven','Add to the position'],ans:2}],
+  [{q:'The maximum percentage you should risk per trade is:',opts:['5% of account','3% of account','1% of account','10% of account'],ans:2},
+   {q:'After hitting your daily loss limit, you should:',opts:['Try one more trade to recover it','Switch to smaller position sizes','Close the platform entirely — session is over','Trade the afternoon session with caution'],ans:2}],
+  [{q:'Apex Trader Funding uses which type of drawdown?',opts:['Fixed dollar limit','Fixed percentage of account','No drawdown limit','Trailing from your highest profit point'],ans:3},
+   {q:'The #1 reason prop firm evaluations fail is:',opts:['Bad trade setups and poor strategy','Wrong instruments being traded','Revenge trading after the first loss of the day','Poor market conditions that week'],ans:2}],
+  [{q:'What time should you close the trading platform every day?',opts:['12:00 PM (noon)','11:00 AM — the killzone is over','2:00 PM after the afternoon session','Only when you hit your profit target'],ans:1},
+   {q:'Your most important daily scorecard question is:',opts:["'Did I make money today?'","'How many trades did I take?'","'Did I follow my rules today?'","'What is the market doing?'"],ans:2}],
+];
+const QUIZ_FB={
+  0:['Revenge trading is fear-driven action, not strategy. Review → rest → reset.','Rule-following losses are statistically expected and valid. A rule-breaking win is actually a failure — it reinforces bad habits.'],
+  1:['Lunch chop (11 AM–1 PM) and the afternoon session have no edge. Only 9:30–11:00 AM has the volume and structure we need.','CHoCH is an early signal. It doesn\'t confirm reversal — but it warns you to stop trading the current direction.'],
+  2:['BSL lives ABOVE swing highs — the stop losses of shorts. SSL lives BELOW swing lows — the stop losses of longs.','A sweep is a wick through the level that closes back inside. The close-back is what confirms the hunt is complete.'],
+  3:['Grade A FVGs are created during or immediately after a liquidity sweep. Random FVGs in the middle of ranges are low probability.','Price entering a FVG and bouncing — not passing through — is the flip. That flip is the iFVG entry signal.'],
+  4:['The 1-min BOS inside the iFVG is the only trigger. Candles, MACD, and RSI are not part of this strategy.','Higher timeframe bias wins without exception. A counter-trend trade on the 1-min while the 15-min is bullish is off-model.'],
+  5:['All 7 or no trade. Each item exists for a reason. "Close enough" removes the edge that makes the strategy work.','50% at 1:1 locks in profit. Stop to breakeven protects the remainder. This is mechanical — decide before entry.'],
+  6:['1% per trade with 80%+ win rate makes blowing a funded account mathematically near-impossible. It compounds correctly.','After the daily limit — the session is completely over. Not minimized. Not watching. The option to override yourself is removed.'],
+  7:['Apex uses trailing drawdown from your peak profit. Make $2k then lose it back = $2k of drawdown consumed. Understand this before buying.','Revenge trading after the first loss is emotional, not strategic. That first loss leads to 2, 3, then the daily limit hit.'],
+  8:['11:00 AM closes the killzone. Lunch chop from 11 AM–1 PM has no edge. Protecting your morning result IS a trading result.','The P&L scorecard creates emotional ups and downs. The rules scorecard creates consistency. This reframe changes everything.'],
+};
+
+function renderQuiz(modIdx){
+  const zone=document.getElementById('quiz-'+modIdx);if(!zone)return;
+  const p=getP();
+  if(!(p.completed||[]).includes(modIdx)){zone.innerHTML='<div style="text-align:center;padding:24px;color:var(--muted);font-family:\'JetBrains Mono\',monospace;font-size:12px;letter-spacing:.08em">MARK MODULE COMPLETE TO UNLOCK QUIZ</div>';return;}
+  const qs=QUIZ_DATA[modIdx];
+  let html=`<div class="quiz-zone"><div class="quiz-header"><div class="quiz-badge">📝 MODULE QUIZ</div><div class="quiz-title">Test Your Understanding</div><div class="quiz-sub">Answer both questions correctly to earn +50 XP</div></div>`;
+  qs.forEach((q,qi)=>{
+    html+=`<div class="quiz-q" id="qq-${modIdx}-${qi}"><div class="q-num">Question ${qi+1} of ${qs.length}</div><div class="q-text">${q.q}</div><div class="q-opts">`;
+    q.opts.forEach((opt,oi)=>{html+=`<button class="q-btn" onclick="qAns(${modIdx},${qi},${oi},${oi===q.ans},this)">${opt}</button>`;});
+    html+=`</div><div class="q-feedback" id="qfb-${modIdx}-${qi}"></div></div>`;
+  });
+  html+=`<div class="quiz-result" id="qr-${modIdx}"></div></div>`;
+  zone.innerHTML=html;
+}
+
+let quizAnswered={};
+function qAns(modIdx,qIdx,optIdx,isCorrect,btn){
+  const key=modIdx+'-'+qIdx;
+  if(quizAnswered[key])return;
+  quizAnswered[key]=true;
+  const opts=btn.closest('.q-opts').querySelectorAll('.q-btn');
+  opts.forEach(b=>b.disabled=true);
+  const fb=document.getElementById('qfb-'+modIdx+'-'+qIdx);
+  if(isCorrect){
+    btn.classList.add('correct');
+    fb.className='q-feedback show ok';
+    fb.textContent='✅ '+QUIZ_FB[modIdx][qIdx];
+  } else {
+    btn.classList.add('wrong');
+    opts.forEach((b,i)=>{if(i===QUIZ_DATA[modIdx][qIdx].ans)b.classList.add('correct');});
+    fb.className='q-feedback show bad';
+    fb.textContent='❌ '+QUIZ_FB[modIdx][qIdx];
+  }
+  const bothAnswered=quizAnswered[modIdx+'-0']&&quizAnswered[modIdx+'-1'];
+  if(bothAnswered){
+    const bothCorrect=document.querySelectorAll('#qq-'+modIdx+'-0 .q-btn.correct').length>0&&
+                      document.querySelectorAll('#qq-'+modIdx+'-1 .q-btn.correct').length>0;
+    const result=document.getElementById('qr-'+modIdx);
+    const p=getP();
+    if(result&&!(p.quizPassed||[]).includes(modIdx)){
+      if(bothCorrect){
+        result.className='quiz-result show';
+        result.innerHTML='<div class="qr-badge">+50 XP</div><div class="qr-sub">Quiz passed! Both answers correct.</div>';
+        p.quizPassed=[...(p.quizPassed||[]),modIdx];
+        saveP(p);
+        addXP(50,'Quiz Passed');
+      } else {
+        result.className='quiz-result show';
+        result.innerHTML='<div class="qr-badge" style="color:var(--gold)">Keep Studying</div><div class="qr-sub">Review the module content and try again — reload the page to retake.</div>';
+      }
+    }
+  }
+}
+
+// ── INIT ──
+function initApp(){
+  updateStreak();
+  updateDashboard();
+  // Render already-completed quizzes
+  const p=getP();
+  (p.completed||[]).forEach(i=>renderQuiz(i));
+  // Render locked quiz placeholders
+  for(let i=0;i<9;i++){
+    if(!(p.completed||[]).includes(i)){
+      const zone=document.getElementById('quiz-'+i);
+      if(zone&&!zone.innerHTML.trim())zone.innerHTML='<div style="text-align:center;padding:24px;color:var(--muted);font-family:\'JetBrains Mono\',monospace;font-size:12px;letter-spacing:.08em">MARK MODULE COMPLETE TO UNLOCK QUIZ</div>';
+    }
+  }
+  // Show dashboard by default
+  showDash();
+}
 
 function calc(){
   const a=+document.getElementById('acc')?.value||50000;
