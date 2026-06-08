@@ -1063,6 +1063,182 @@ function calc(){
   set('cr3',c>0?'$'+pr.toFixed(0):'—');
   set('cr4',c>0?'$'+(pr*2).toFixed(0):'—');
 }
+
+// ═══════════════════════════════════════════════════
+// SIM ENGINE — Candle Challenge & Structure Mapper
+// ═══════════════════════════════════════════════════
+
+function rrect(ctx,x,y,w,h,r){
+  r=Math.min(r,w/2,h/2);
+  if(ctx.roundRect){ctx.beginPath();ctx.roundRect(x,y,w,h,r);}
+  else{
+    ctx.beginPath();
+    ctx.moveTo(x+r,y);ctx.lineTo(x+w-r,y);ctx.arcTo(x+w,y,x+w,y+r,r);
+    ctx.lineTo(x+w,y+h-r);ctx.arcTo(x+w,y+h,x+w-r,y+h,r);
+    ctx.lineTo(x+r,y+h);ctx.arcTo(x,y+h,x,y+h-r,r);
+    ctx.lineTo(x,y+r);ctx.arcTo(x,y,x+r,y,r);
+    ctx.closePath();
+  }
+}
+
+function s_cvs(id,h){
+  const c=document.getElementById(id);if(!c)return null;
+  const dpr=window.devicePixelRatio||1,w=c.offsetWidth||400;
+  c.width=w*dpr;c.height=h*dpr;c.style.width=w+'px';c.style.height=h+'px';
+  const ctx=c.getContext('2d');ctx.setTransform(dpr,0,0,dpr,0,0);
+  return{ctx,w,h};
+}
+
+// ── SIM 1: Candle Challenge ────────────────────────
+const _S1=[
+  {k:'bull',o:.18,c:.82,l:.08,h:.92,hint:'Large green body with tiny wicks = buyers dominated from open to close. The body spanning most of the range signals strong institutional buying pressure.'},
+  {k:'bull',o:.22,c:.78,l:.16,h:.84,hint:'Strong bullish candle. Open near the bottom, close near the top. Sellers barely made a mark — buyers held control the entire period.'},
+  {k:'bull',o:.12,c:.88,l:.06,h:.94,hint:'Explosive bullish momentum. Almost no wicks at all — buyers drove price from bottom to top with zero hesitation. High-conviction move.'},
+  {k:'bear',o:.82,c:.18,l:.08,h:.92,hint:'Large red body with tiny wicks = sellers dominated completely. Open at top, close at bottom. This is pure institutional selling pressure.'},
+  {k:'bear',o:.78,c:.22,l:.14,h:.86,hint:'Strong bearish candle. Close is near the low of the range. Buyers attempted nothing meaningful — sellers were fully in control.'},
+  {k:'bear',o:.88,c:.12,l:.06,h:.94,hint:'Explosive bearish momentum. Sellers pushed from open to close without any significant buyer resistance. Extreme conviction selling.'},
+  {k:'doji',o:.48,c:.52,l:.10,h:.90,hint:'Open and close are nearly equal = neither side won. Long equal wicks show both buyers and sellers tried but neither gained the advantage.'},
+  {k:'doji',o:.50,c:.50,l:.08,h:.92,hint:'Perfect doji. The battle between buyers and sellers ended in a draw. This candle signals indecision — direction depends on what comes next.'},
+  {k:'doji',o:.49,c:.51,l:.15,h:.85,hint:'Near-doji with a tiny body. Indecision is written all over it. Both sides made attempts and both sides failed — context determines the outcome.'},
+  {k:'rejH',o:.20,c:.30,l:.08,h:.88,hint:'Long upper wick = buyers pushed price up, sellers rejected it hard and pushed back. This is a liquidity sweep above a swing high — bearish signal in context.'},
+  {k:'rejH',o:.15,c:.25,l:.05,h:.90,hint:'Shooting star. Tiny body near the bottom, massive upper wick. Sellers absorbed all buying pressure above and pushed price back down aggressively.'},
+  {k:'rejH',o:.25,c:.18,l:.10,h:.86,hint:'Close is near the bottom of the range and the upper wick dominates. Sellers rejected a push to highs — evidence of BSL being swept and reversed.'},
+  {k:'rejL',o:.80,c:.70,l:.12,h:.92,hint:'Long lower wick = sellers tried to push lower, buyers absorbed everything and pushed back up. Classic SSL sweep and reverse — bullish signal in context.'},
+  {k:'rejL',o:.72,c:.82,l:.08,h:.90,hint:'Hammer. Long lower wick, small body near the top. Buyers stepped in at the lows and reclaimed all the ground sellers had taken. Bullish rejection.'},
+  {k:'rejL',o:.75,c:.68,l:.10,h:.88,hint:'The lower wick is the dominant feature here. Price swept below a key low, triggered stop losses, then buyers drove it back up hard. Bullish rejection of lows.'},
+];
+
+let _s1q=[],_s1i=0,_s1ok=0,_s1tot=0,_s1stk=0,_s1done=false;
+
+function _s1draw(){
+  const r=s_cvs('s1-cvs',200);if(!r)return;
+  const{ctx,w,h}=r,d=_s1q[_s1i],P=24,rng=h-P*2,cx=w/2,bw=Math.min(w*.14,46);
+  const py=v=>P+(1-v)*rng;
+  const oy=py(d.o),cy=py(d.c),ly=py(d.l),hy=py(d.h),grn=d.c>=d.o;
+  const bt=Math.min(oy,cy),bh=Math.max(Math.abs(oy-cy),2),col=grn?'#7dff00':'#ff3e3e';
+  ctx.clearRect(0,0,w,h);
+  ctx.strokeStyle='rgba(125,255,0,0.05)';ctx.lineWidth=1;
+  for(let i=0;i<=4;i++){ctx.beginPath();const y=P+(i/4)*rng;ctx.moveTo(0,y);ctx.lineTo(w,y);ctx.stroke();}
+  ctx.strokeStyle=col;ctx.lineWidth=1.5;
+  ctx.beginPath();ctx.moveTo(cx,hy);ctx.lineTo(cx,ly);ctx.stroke();
+  ctx.fillStyle=col;rrect(ctx,cx-bw/2,bt,bw,bh,3);ctx.fill();
+  ctx.fillStyle='rgba(90,120,90,0.4)';ctx.font='9px JetBrains Mono,monospace';ctx.textAlign='right';
+  ctx.fillText('HIGH',cx-bw/2-5,hy+3);ctx.fillText('LOW',cx-bw/2-5,ly+3);
+}
+
+function s1Ans(btn,key){
+  if(_s1done)return;_s1done=true;_s1tot++;
+  const d=_s1q[_s1i],ok=key===d.k;
+  document.querySelectorAll('#s1-answers .sans-btn').forEach(b=>b.disabled=true);
+  btn.classList.add(ok?'ok':'bad');
+  if(!ok){document.querySelectorAll('#s1-answers .sans-btn').forEach(b=>{const m=b.getAttribute('onclick').match(/'(\w+)'\)/);if(m&&m[1]===d.k)b.classList.add('ok');});}
+  if(ok){_s1ok++;_s1stk++;}else _s1stk=0;
+  const fb=document.getElementById('s1-fb');
+  fb.className='sim-fb show '+(ok?'ok':'bad');
+  fb.innerHTML=(ok?'<strong>Correct! </strong>':'<strong>Not quite. </strong>')+d.hint;
+  document.getElementById('s1-score').textContent=`${_s1ok} / ${_s1tot}`;
+  const se=document.getElementById('s1-streak');se.textContent=_s1stk>1?'🔥 '+_s1stk:'';
+}
+
+function s1Next(){
+  _s1i=(_s1i+1)%_s1q.length;
+  if(_s1i===0)_s1q=[..._S1].sort(()=>Math.random()-.5);
+  _s1done=false;
+  document.querySelectorAll('#s1-answers .sans-btn').forEach(b=>{b.disabled=false;b.classList.remove('ok','bad');});
+  document.getElementById('s1-fb').className='sim-fb';
+  _s1draw();
+}
+
+// ── SIM 2: Structure Mapper ────────────────────────
+// [H, L, O, C] — all 0-1 scale, uptrend with clear HH/HL structure
+const _S2=[
+  [0.36,0.22,0.30,0.34],[0.44,0.32,0.34,0.42],
+  [0.58,0.40,0.42,0.55],[0.62,0.50,0.55,0.52], // SH idx 3
+  [0.56,0.44,0.52,0.47],[0.50,0.36,0.47,0.38],
+  [0.46,0.30,0.38,0.33],                         // SL idx 6
+  [0.52,0.34,0.33,0.50],[0.68,0.48,0.50,0.65],
+  [0.76,0.62,0.65,0.68],                         // SH idx 9
+  [0.70,0.56,0.68,0.58],[0.62,0.46,0.58,0.50],
+  [0.56,0.42,0.50,0.44],                         // SL idx 12
+  [0.66,0.44,0.44,0.64],[0.82,0.62,0.64,0.80],
+  [0.88,0.70,0.80,0.76],                         // SH idx 15
+  [0.80,0.64,0.76,0.68],[0.72,0.58,0.68,0.62],
+  [0.68,0.54,0.62,0.56],                         // SL idx 18
+  [0.78,0.56,0.56,0.76],[0.92,0.74,0.76,0.88],
+  [0.96,0.80,0.88,0.84],                         // SH idx 21
+];
+const _s2sh=new Set([3,9,15,21]),_s2sl=new Set([6,12,18]);
+let _s2cur='sh',_s2msh=new Set(),_s2msl=new Set();
+
+function s2Mode(m){
+  _s2cur=m;
+  document.getElementById('s2-sh-btn').className='sbtn-mode'+(m==='sh'?' on':'');
+  document.getElementById('s2-sl-btn').className='sbtn-mode'+(m==='sl'?' ron':'');
+  _s2draw();
+}
+
+function _s2draw(){
+  const r=s_cvs('s2-cvs',200);if(!r)return;
+  const{ctx,w,h}=r,N=_S2.length,bw=w/N,P=20,rng=h-P*2;
+  const py=v=>P+(1-v)*rng;
+  ctx.clearRect(0,0,w,h);
+  ctx.strokeStyle='rgba(125,255,0,0.04)';ctx.lineWidth=1;
+  for(let i=0;i<=3;i++){ctx.beginPath();const y=P+(i/3)*rng;ctx.moveTo(0,y);ctx.lineTo(w,y);ctx.stroke();}
+  _S2.forEach(([H,L,O,C],i)=>{
+    const cx=bw*i+bw/2,bwd=Math.max(bw*.6,4);
+    const hy_=py(H),ly_=py(L),oy=py(O),cy_=py(C),grn=C>=O,col=grn?'#7dff00':'#ff3e3e';
+    const bt=Math.min(oy,cy_),bh=Math.max(Math.abs(oy-cy_),1.5);
+    ctx.strokeStyle=col;ctx.lineWidth=1.5;
+    ctx.beginPath();ctx.moveTo(cx,hy_);ctx.lineTo(cx,ly_);ctx.stroke();
+    ctx.fillStyle=col;rrect(ctx,cx-bwd/2,bt,bwd,bh,1.5);ctx.fill();
+    if(_s2msh.has(i)){ctx.fillStyle='#7dff00';ctx.textAlign='center';ctx.font='bold 11px Arial,sans-serif';ctx.fillText('▲',cx,hy_-5);}
+    if(_s2msl.has(i)){ctx.fillStyle='#ff3e3e';ctx.textAlign='center';ctx.font='bold 11px Arial,sans-serif';ctx.fillText('▼',cx,ly_+14);}
+  });
+}
+
+function s2Check(){
+  const fb=document.getElementById('s2-fb');
+  const shOk=[..._s2sh].filter(i=>_s2msh.has(i)).length;
+  const slOk=[..._s2sl].filter(i=>_s2msl.has(i)).length;
+  const shBad=[..._s2msh].filter(i=>!_s2sh.has(i)).length;
+  const slBad=[..._s2msl].filter(i=>!_s2sl.has(i)).length;
+  const tot=_s2sh.size+_s2sl.size,got=shOk+slOk,bad=shBad+slBad;
+  if(got===tot&&bad===0){
+    fb.className='sim-fb show ok';
+    fb.innerHTML='<strong>Perfect!</strong> All '+_s2sh.size+' swing highs (▲) and '+_s2sl.size+' swing lows (▼) correctly marked. Notice the HH/HL pattern — each peak and valley is higher than the last. That is an uptrend. This is the structural read you perform every morning before 9:30 AM to set your bias.';
+  } else if(got>=Math.ceil(tot*.6)&&bad<=2){
+    fb.className='sim-fb show info';
+    fb.innerHTML='<strong>Close!</strong> '+got+'/'+tot+' correct ('+shOk+' highs, '+slOk+' lows). '+(bad>0?bad+' incorrect mark'+(bad>1?'s':'')+'. ':'')+'A swing high is the peak candle that is higher than the candle on both sides. Same logic reversed for swing lows. Press Reset and try again.';
+  } else {
+    fb.className='sim-fb show bad';
+    fb.innerHTML='<strong>Keep practicing.</strong> '+got+'/'+tot+' correct. Look for the obvious turning points where price changed direction. Use ⬆ mode to mark each local peak, ⬇ mode for each valley. Press Reset to start over.';
+  }
+}
+
+function s2Reset(){
+  _s2msh.clear();_s2msl.clear();
+  document.getElementById('s2-fb').className='sim-fb';
+  _s2draw();
+}
+
+(function(){
+  _s1q=[..._S1].sort(()=>Math.random()-.5);
+  document.getElementById('s1-score').textContent='0 / 0';
+  _s1draw();
+  const c2=document.getElementById('s2-cvs');
+  if(c2){
+    c2.addEventListener('click',function(e){
+      const x=e.clientX-c2.getBoundingClientRect().left;
+      const i=Math.floor(x/(c2.offsetWidth/_S2.length));
+      if(i<0||i>=_S2.length)return;
+      if(_s2cur==='sh'){_s2msh.has(i)?_s2msh.delete(i):_s2msh.add(i);}
+      else{_s2msl.has(i)?_s2msl.delete(i):_s2msl.add(i);}
+      _s2draw();
+    });
+    _s2draw();
+  }
+  window.addEventListener('resize',()=>{_s1draw();_s2draw();});
+})();
 </script>
 </body>
 </html>
